@@ -37,10 +37,10 @@ Catalog S/M/L spans 1/2/4 columns; L spans 3 on the S grid. All cards are square
 
 Editorial cards have natural content height, aligned row heights and independent title/action links. Descriptions, children and footers are visible only in editorial mode. Choose image aspect ratios explicitly for consistent image heights.
 
-Per-item size and the old auto-fit minimum widths were removed in 0.2. See [migration](Migrating-to-0.2.md).
+Per-item size and the old auto-fit minimum widths were removed in 0.2. See [migration](Migrating-to-0.2).
 
 ## Accessibility and SSR
 
 A catalog card with href is one native link. Do not put links/buttons into its media/surface snippets. Editorial cards use article markup, with separate title and action links. Heading levels inherit from the surrounding section. All content and links render on the server; attachment callbacks run after hydration.
 
-Related: [Card and Image](Card-and-Image.md), [CarouselSection](CarouselSection.md), [Section and grids](Section-and-ContentGrid.md).
+Related: [Card and Image](Card-and-Image), [CarouselSection](CarouselSection), [Section and grids](Section-and-ContentGrid).

@@ -21,7 +21,7 @@ Use VideoSection for a native video player or YouTube embed, optionally paired w
 | `section` | `Omit<VideoSectionData, 'type'>` | Required |
 | `children` | `Snippet` | Optional accompanying content after description |
 
-Alongside [SectionDefinition](Section-and-ContentGrid.md):
+Alongside [SectionDefinition](Section-and-ContentGrid):
 
 | Field | Type | Default |
 | --- | --- | --- |
@@ -50,4 +50,4 @@ The iframe is lazy-loaded, uses `strict-origin-when-cross-origin`, allows fullsc
 
 The player uses a 16:9 box and `--ps-radius`. Media/text stack below 600px container width and use a 1.7:1 split above it. Right changes visual order, not DOM order. Native controls and tracks are in SSR HTML. Provide captions for spoken content and a transcript where appropriate; browser/provider playback requirements still apply.
 
-Related: [ImageSection](ImageSection.md), [SSR and Progressive Enhancement](SSR-and-Progressive-Enhancement.md).
+Related: [ImageSection](ImageSection), [SSR and Progressive Enhancement](SSR-and-Progressive-Enhancement).

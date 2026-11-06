@@ -17,7 +17,7 @@ A native horizontal collection using the same card sizes as CardGridSection. It 
 
 Generic over T extends CardItem. Required section: SectionDefinition and list: T[]. Optional cardSize (m), cardVariant (catalog), textAlign (start), controls (true), previousLabel (Previous cards), nextLabel (Next cards), media(item), itemContent(item), oncardready(parts), initialItemKey and onselectionchange(key).
 
-`initialItemKey` is applied once after mount, matching itemKey ?? id. onselectionchange reports the occurrence nearest the leading edge after a native scrollend; duplicate content identities require unique occurrence keys. Initial placement and callback are enhancements; SSR starts at the first item. oncardready has the same lifecycle as [Card](Card-and-Image.md).
+`initialItemKey` is applied once after mount, matching itemKey ?? id. onselectionchange reports the occurrence nearest the leading edge after a native scrollend; duplicate content identities require unique occurrence keys. Initial placement and callback are enhancements; SSR starts at the first item. oncardready has the same lifecycle as [Card](Card-and-Image).
 
 ## Layout and interaction
 
@@ -29,4 +29,4 @@ The focusable native region supports touch, wheel/trackpad and keyboard scrollin
 
 Supply translated region and button labels. The component is a scrollable collection, not a live slideshow; there is no autoplay or live announcement. Cards inherit their heading level and keep native links in server HTML.
 
-Related: [CardGridSection](CardGridSection.md), [Core API](Core-API.md), [Migration](Migrating-to-0.2.md).
+Related: [CardGridSection](CardGridSection), [Core API](Core-API), [Migration](Migrating-to-0.2).

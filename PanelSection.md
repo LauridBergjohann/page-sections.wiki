@@ -23,4 +23,4 @@ ContentPanel is the lower-level wrapper without a section or registry entry. Opt
 
 Actions accepts optional actions: ContentAction[]. An empty/omitted list renders nothing. Each action has label, href and optional variant: primary/secondary/text (default text). Primary uses accent and onAccent; secondary uses the standard surface. URLs pass through safeHref. Actions are ordinary anchors, available in SSR, and introduce no router or icon-library dependency.
 
-Related: [Structured text](RichTextSection.md), [Themes](Themes-and-Styling.md), [Data models](Data-Models-and-Custom-Sections.md).
+Related: [Structured text](RichTextSection), [Themes](Themes-and-Styling), [Data models](Data-Models-and-Custom-Sections).

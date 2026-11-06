@@ -24,7 +24,7 @@ Use HeroSection for a prominent introduction or call to action. It combines an o
 | `section` | `Omit<HeroSectionData, 'type'>` | Required |
 | `children` | `Snippet` | Optional extra content below actions |
 
-Section accepts all [SectionDefinition fields](Section-and-ContentGrid.md), with these additions and specific behaviors:
+Section accepts all [SectionDefinition fields](Section-and-ContentGrid), with these additions and specific behaviors:
 
 | Field | Type | Default / behavior |
 | --- | --- | --- |
@@ -46,6 +46,6 @@ Copy uses responsive padding/margins and a maximum width of 44rem. The heading s
 
 Provide appropriate image alt text, or `alt: ''` for decorative imagery. Actions remain native links in SSR HTML. The heading ID is `${section.id}-title`. There is no slideshow, autoplay or special client initialization.
 
-Related: [Card and Image](Card-and-Image.md), [ContentPage and PageShell](ContentPage-and-PageShell.md).
+Related: [Card and Image](Card-and-Image), [ContentPage and PageShell](ContentPage-and-PageShell).
 
 Artwork composition stacks text and media below an 840px container, then uses two columns. The image is contained rather than used as a background. Use page.hero to produce the single page-level h1 without a custom header snippet.

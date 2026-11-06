@@ -55,4 +55,4 @@ Editorial cards use cardVariant="editorial", responsive itemSpan and natural tex
 
 Nested text and panels omit redundant outer gutters. A nested grid or catalog establishes a new grid and owns one gutter pair; nested declarative grids should use `<Section inset>`. Breakpoint selection always uses that section container before padding.
 
-See [Core API](Core-API.md) and [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens.md).
+See [Core API](Core-API) and [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens).

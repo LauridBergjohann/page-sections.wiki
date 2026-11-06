@@ -21,7 +21,7 @@ Use ImageSection for an image on its own or paired with explanatory text. Childr
 | `section` | `Omit<ImageSectionData, 'type'>` | Required |
 | `children` | `Snippet` | Optional; rendered beside/after media, after description |
 
-Alongside [SectionDefinition](Section-and-ContentGrid.md):
+Alongside [SectionDefinition](Section-and-ContentGrid):
 
 | Field | Type | Default |
 | --- | --- | --- |
@@ -33,8 +33,8 @@ The data discriminator is `image`. There is no caption-specific prop: use childr
 
 ## Responsive layout and SSR
 
-Without description or children, media fills the section's content width. With accompanying content, it stacks below 600px container width. At 600px and above, the media/text ratio is 1.7:1; right places the image visually after the text. DOM reading order remains image then text. `srcDark`, dimensions, ratios and fit are implemented by Image, described in [Card and Image](Card-and-Image.md).
+Without description or children, media fills the section's content width. With accompanying content, it stacks below 600px container width. At 600px and above, the media/text ratio is 1.7:1; right places the image visually after the text. DOM reading order remains image then text. `srcDark`, dimensions, ratios and fit are implemented by Image, described in [Card and Image](Card-and-Image).
 
 Images are lazy-loaded and decoded asynchronously. Supply intrinsic width/height to reserve space, and meaningful alt text or an empty string for decoration. Layout and native image selection work without application JavaScript. The host supplies and optimizes the actual assets.
 
-Related: [VideoSection](VideoSection.md), [Themes and Styling](Themes-and-Styling.md).
+Related: [VideoSection](VideoSection), [Themes and Styling](Themes-and-Styling).

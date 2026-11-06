@@ -74,7 +74,7 @@ Hero headings use the ID `${section.id}-title`. Without a visible page header or
 | `theme` | `PageTheme` | Optional; inherited CSS defaults |
 | `mode` | `'light'` or `'dark'` | Unset; no system-mode detection or persistence |
 
-An explicit mode also informs descendant Image components when choosing `srcDark`. Without an explicit mode, images can use the system dark preference; this does not automatically switch the shell's palette. A nested `mode="light"` does not reset inherited dark CSS values; see [Themes and Styling](Themes-and-Styling.md).
+An explicit mode also informs descendant Image components when choosing `srcDark`. Without an explicit mode, images can use the system dark preference; this does not automatically switch the shell's palette. A nested `mode="light"` does not reset inherited dark CSS values; see [Themes and Styling](Themes-and-Styling).
 
 ## Layout and accessibility
 
@@ -84,4 +84,4 @@ The page renders a labelled main landmark, h1 and document title. Section naviga
 
 An internal SectionSurfaceGroup joins backgrounds. Registration is request-local. The content and links work without JavaScript when the host renders HTML on the server.
 
-Related: [Section and ContentGrid](Section-and-ContentGrid.md), [Breadcrumbs and Section Navigation](Breadcrumbs-and-Section-Navigation.md), [Responsive Layout](Responsive-Layout-and-Breakpoints.md).
+Related: [Section and ContentGrid](Section-and-ContentGrid), [Breadcrumbs and Section Navigation](Breadcrumbs-and-Section-Navigation), [Responsive Layout](Responsive-Layout-and-Breakpoints).

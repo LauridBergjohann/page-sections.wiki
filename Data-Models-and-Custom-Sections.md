@@ -27,7 +27,7 @@ Keep content as JSON-compatible data and render it with components supplied by y
 
 `ContentPageData` has required title and optional pageTitle, eyebrow, intro, breadcrumbs, hero, bodyLayout (wide/narrow) and bodySpacing. `PageData` extends it with required `sections: SectionData[]`. ContentPage itself does not read page.sections; render Sections explicitly.
 
-`SectionData = SectionTypeMap[keyof SectionTypeMap]`. Every built-in entry extends the [shared SectionDefinition](Section-and-ContentGrid.md).
+`SectionData = SectionTypeMap[keyof SectionTypeMap]`. Every built-in entry extends the [shared SectionDefinition](Section-and-ContentGrid).
 
 | Interface / discriminator | Additional fields beyond SectionDefinition |
 | --- | --- |
@@ -98,6 +98,6 @@ The augmentation must be included in the application's TypeScript compilation. R
 
 ## Related models
 
-CardItem and ImageData are fully documented in [Card and Image](Card-and-Image.md); VideoData in [VideoSection](VideoSection.md). Navigation uses MenuItem, ButtonGroupItem, Breadcrumb and SectionNavigationItem. PageTheme describes CSS values and is not a place to store event handlers or framework components.
+CardItem and ImageData are fully documented in [Card and Image](Card-and-Image); VideoData in [VideoSection](VideoSection). Navigation uses MenuItem, ButtonGroupItem, Breadcrumb and SectionNavigationItem. PageTheme describes CSS values and is not a place to store event handlers or framework components.
 
-Related: [Core API](Core-API.md), [SSR and Progressive Enhancement](SSR-and-Progressive-Enhancement.md).
+Related: [Core API](Core-API), [SSR and Progressive Enhancement](SSR-and-Progressive-Enhancement).

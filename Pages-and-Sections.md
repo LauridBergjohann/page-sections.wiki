@@ -34,4 +34,4 @@ Sections can be standalone. Within a ContentPage their anchors must be unique an
 
 Use declarative markup when content is authored in Svelte. Use data-driven Sections for CMS content, and provide custom renderers for domain-specific structures. Both paths use the same components and models.
 
-Continue with [ContentPage and PageShell](ContentPage-and-PageShell.md), [Section and ContentGrid](Section-and-ContentGrid.md), and [Data Models and Custom Sections](Data-Models-and-Custom-Sections.md).
+Continue with [ContentPage and PageShell](ContentPage-and-PageShell), [Section and ContentGrid](Section-and-ContentGrid), and [Data Models and Custom Sections](Data-Models-and-Custom-Sections).

@@ -1,6 +1,6 @@
 # Quick Start
 
-After [installation](Installation.md), add a page with a text introduction and a collection of links:
+After [installation](Installation), add a page with a text introduction and a collection of links:
 
 ```svelte
 <script lang="ts">
@@ -25,4 +25,4 @@ ContentPage creates the document title, an `h1`, breadcrumbs and a page-local se
 
 Inspect the result with JavaScript disabled **after enabling SSR/prerendering in your application**. Text and links should already be in the HTML response.
 
-Next, [arrange content in columns](Section-and-ContentGrid.md), [add standalone navigation](Navigation-and-Satellites.md), or [describe the page as data](Data-Models-and-Custom-Sections.md).
+Next, [arrange content in columns](Section-and-ContentGrid), [add standalone navigation](Navigation-and-Satellites), or [describe the page as data](Data-Models-and-Custom-Sections).

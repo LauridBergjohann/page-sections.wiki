@@ -63,4 +63,4 @@ An ancestor PageShell's explicit mode determines whether srcDark is selected. Wi
 
 Use meaningful alt text, avoid repeating a decorative card cover in speech, and supply width/height to reduce shifts. Native picture selection and loading work in server-rendered HTML. The library does not resize, upload or generate responsive assets.
 
-Related: [ImageSection](ImageSection.md), [CardGridSection](CardGridSection.md), [Themes and Styling](Themes-and-Styling.md).
+Related: [ImageSection](ImageSection), [CardGridSection](CardGridSection), [Themes and Styling](Themes-and-Styling).

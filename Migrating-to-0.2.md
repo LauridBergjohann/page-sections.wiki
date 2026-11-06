@@ -32,4 +32,4 @@ Both packages advance together to 0.2.0 through the fixed Changesets group. The 
 
 After publication, migrate bergjohann-com's remaining adapters to these public models and remove redundant geometry overrides. Spatial Elements follows afterward: its stage, virtual scroll, GPU surfaces and camera interactions remain host-owned. CardElements/oncardready and media/surface snippets provide attachment boundaries; the native carousel is not a replacement for the spatial selection engine.
 
-Related: [CardGridSection](CardGridSection.md), [RichTextSection](RichTextSection.md), [Navigation](Navigation-and-Satellites.md).
+Related: [CardGridSection](CardGridSection), [RichTextSection](RichTextSection), [Navigation](Navigation-and-Satellites).

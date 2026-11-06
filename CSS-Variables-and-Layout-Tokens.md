@@ -85,7 +85,7 @@ import { layoutTokens } from '@page-sections/core';
 console.log(layoutTokens.grid.m.columns, layoutTokens.grid.m.gap); // 8, 16
 ```
 
-Related: [Themes and Styling](Themes-and-Styling.md), [Responsive Layout and Breakpoints](Responsive-Layout-and-Breakpoints.md), [Core API](Core-API.md).
+Related: [Themes and Styling](Themes-and-Styling), [Responsive Layout and Breakpoints](Responsive-Layout-and-Breakpoints), [Core API](Core-API).
 
 ## Generated component variables
 

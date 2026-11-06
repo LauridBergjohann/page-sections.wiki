@@ -88,7 +88,7 @@ console.log(background.cssBackground);
 - `corners` returns `{ id: number; top: boolean; bottom: boolean }[]`. Standard nontransparent neighbors join regardless of color; transparent/full surfaces break the group.
 - Updates after unregister do nothing. A changed callback runs when registration, surface values or order change.
 
-The input alias Surface is internal and is not a named package export. Use the structural Pick type above. See [Section Backgrounds and Surface Groups](Section-Backgrounds-and-Surface-Groups.md).
+The input alias Surface is internal and is not a named package export. Use the structural Pick type above. See [Section Backgrounds and Surface Groups](Section-Backgrounds-and-Surface-Groups).
 
 ## Theme and URL helpers
 
@@ -102,19 +102,19 @@ Every public content type is covered here or on its linked component page:
 
 | Types | Reference |
 | --- | --- |
-| `SectionDefinition`, `SectionNavigationItem` | [Section fields](Section-and-ContentGrid.md); navigation item is Pick<SectionDefinition, id/title> |
-| `SectionBackground`, `SectionBackgroundColor` | [Backgrounds](Section-Backgrounds-and-Surface-Groups.md) |
+| `SectionDefinition`, `SectionNavigationItem` | [Section fields](Section-and-ContentGrid); navigation item is Pick<SectionDefinition, id/title> |
+| `SectionBackground`, `SectionBackgroundColor` | [Backgrounds](Section-Backgrounds-and-Surface-Groups) |
 | `SectionBackgroundContext`, `SectionBackgroundDiagnostic`, `ResolvedSectionBackground` | Background normalization above |
-| `ContentPageData`, `PageData` | [Page props](ContentPage-and-PageShell.md) and [data models](Data-Models-and-Custom-Sections.md) |
-| `SectionTypeMap`, `SectionData`, `GridSectionData` | [Data models and extension](Data-Models-and-Custom-Sections.md) |
-| `HeroSectionData`, `RichTextSectionData`, `ImageSectionData`, `VideoSectionData`, `CardGridSectionData`, `CarouselSectionData` | [Built-in model table](Data-Models-and-Custom-Sections.md) |
-| `CardItem`, `CardSize`, `ImageData`, `ImageAspect` | [Card and Image](Card-and-Image.md) |
-| `VideoData` | [VideoSection](VideoSection.md) |
-| `MenuItem`, `ButtonGroupItem` | [Navigation and Satellites](Navigation-and-Satellites.md) |
-| `Breadcrumb` | [Breadcrumbs](Breadcrumbs-and-Section-Navigation.md) |
-| `PageTheme` | [Themes and Styling](Themes-and-Styling.md) |
+| `ContentPageData`, `PageData` | [Page props](ContentPage-and-PageShell) and [data models](Data-Models-and-Custom-Sections) |
+| `SectionTypeMap`, `SectionData`, `GridSectionData` | [Data models and extension](Data-Models-and-Custom-Sections) |
+| `HeroSectionData`, `RichTextSectionData`, `ImageSectionData`, `VideoSectionData`, `CardGridSectionData`, `CarouselSectionData` | [Built-in model table](Data-Models-and-Custom-Sections) |
+| `CardItem`, `CardSize`, `ImageData`, `ImageAspect` | [Card and Image](Card-and-Image) |
+| `VideoData` | [VideoSection](VideoSection) |
+| `MenuItem`, `ButtonGroupItem` | [Navigation and Satellites](Navigation-and-Satellites) |
+| `Breadcrumb` | [Breadcrumbs](Breadcrumbs-and-Section-Navigation) |
+| `PageTheme` | [Themes and Styling](Themes-and-Styling) |
 
-There is no runtime JSON schema/validator export. Applications validate externally supplied content. See [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens.md) for all token values.
+There is no runtime JSON schema/validator export. Applications validate externally supplied content. See [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens) for all token values.
 
 ## Structured content types (0.2)
 
@@ -127,4 +127,4 @@ There is no runtime JSON schema/validator export. Applications validate external
 - `RichTextBlock`: paragraph (text, optional variant default/lead/muted), address (name, lines), list (items, optional ordered), panel (optional title/tone/actions, blocks). Panels can nest.
 - `PanelSectionData`: shared SectionDefinition, type panel, required blocks, optional tone and actions.
 
-See [structured text](RichTextSection.md), [panels](PanelSection.md) and [migration](Migrating-to-0.2.md).
+See [structured text](RichTextSection), [panels](PanelSection) and [migration](Migrating-to-0.2).

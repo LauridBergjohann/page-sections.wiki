@@ -1,38 +1,38 @@
-<a href="Home.md"><img src="assets/page-sections-logo.svg" alt="Page Sections" width="48" height="48" /></a>
+<a href="Home"><img src="assets/page-sections-logo.svg" alt="Page Sections" width="48" height="48" /></a>
 
 **Getting started**
 
-- [Home](Home.md)
-- [Installation](Installation.md)
-- [Quick Start](Quick-Start.md)
-- [Pages and Sections](Pages-and-Sections.md)
-- [Migrating to 0.2](Migrating-to-0.2.md)
+- [Home](Home)
+- [Installation](Installation)
+- [Quick Start](Quick-Start)
+- [Pages and Sections](Pages-and-Sections)
+- [Migrating to 0.2](Migrating-to-0.2)
 
 **Components**
 
-- [ContentPage and PageShell](ContentPage-and-PageShell.md)
-- [Section and ContentGrid](Section-and-ContentGrid.md)
-- [Backgrounds and Surface Groups](Section-Backgrounds-and-Surface-Groups.md)
-- [HeroSection](HeroSection.md)
-- [RichTextSection](RichTextSection.md)
-- [Panels](PanelSection.md)
-- [ImageSection](ImageSection.md)
-- [VideoSection](VideoSection.md)
-- [CardGridSection](CardGridSection.md)
-- [CarouselSection](CarouselSection.md)
-- [Card and Image](Card-and-Image.md)
-- [Navigation and Satellites](Navigation-and-Satellites.md)
-- [Breadcrumbs and Section Navigation](Breadcrumbs-and-Section-Navigation.md)
+- [ContentPage and PageShell](ContentPage-and-PageShell)
+- [Section and ContentGrid](Section-and-ContentGrid)
+- [Backgrounds and Surface Groups](Section-Backgrounds-and-Surface-Groups)
+- [HeroSection](HeroSection)
+- [RichTextSection](RichTextSection)
+- [Panels](PanelSection)
+- [ImageSection](ImageSection)
+- [VideoSection](VideoSection)
+- [CardGridSection](CardGridSection)
+- [CarouselSection](CarouselSection)
+- [Card and Image](Card-and-Image)
+- [Navigation and Satellites](Navigation-and-Satellites)
+- [Breadcrumbs and Section Navigation](Breadcrumbs-and-Section-Navigation)
 
 **Customization**
 
-- [Themes and Styling](Themes-and-Styling.md)
-- [Responsive Layout and Breakpoints](Responsive-Layout-and-Breakpoints.md)
-- [Data Models and Custom Sections](Data-Models-and-Custom-Sections.md)
-- [SSR and Progressive Enhancement](SSR-and-Progressive-Enhancement.md)
+- [Themes and Styling](Themes-and-Styling)
+- [Responsive Layout and Breakpoints](Responsive-Layout-and-Breakpoints)
+- [Data Models and Custom Sections](Data-Models-and-Custom-Sections)
+- [SSR and Progressive Enhancement](SSR-and-Progressive-Enhancement)
 
 **API reference**
 
-- [Core API](Core-API.md)
-- [Svelte API](Svelte-API.md)
-- [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens.md)
+- [Core API](Core-API)
+- [Svelte API](Svelte-API)
+- [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens)

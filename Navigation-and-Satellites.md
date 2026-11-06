@@ -93,4 +93,4 @@ Button activation calls onselect; links navigate normally and do not call it. Th
 
 MainMenu and ButtonGroup do not import full shared theme styles on their own. Navigation does, or import the stylesheet explicitly when using them elsewhere.
 
-Site navigation, [breadcrumbs and section navigation](Breadcrumbs-and-Section-Navigation.md) answer different questions: where can I go, where am I in the site, and what is on this page? Give each landmark a suitable label.
+Site navigation, [breadcrumbs and section navigation](Breadcrumbs-and-Section-Navigation) answer different questions: where can I go, where am I in the site, and what is on this page? Give each landmark a suitable label.

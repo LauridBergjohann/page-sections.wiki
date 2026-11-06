@@ -58,7 +58,7 @@ Section establishes a named container **before** its inner padding. ContentGrid 
 
 Section renders the inherited heading level (standalone h2, up to h6) when headline is set; otherwise the region uses title as its accessible label. Standalone sections work without a registry, while sections in ContentPage register and update automatically. Neither grid component introduces a heading or landmark. CSS layout works in the first SSR response.
 
-Related: [Responsive Layout and Breakpoints](Responsive-Layout-and-Breakpoints.md), [Section Backgrounds and Surface Groups](Section-Backgrounds-and-Surface-Groups.md).
+Related: [Responsive Layout and Breakpoints](Responsive-Layout-and-Breakpoints), [Section Backgrounds and Surface Groups](Section-Backgrounds-and-Surface-Groups).
 
 ## Nested sections and diagnostics
 

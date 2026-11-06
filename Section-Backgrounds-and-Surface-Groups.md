@@ -41,6 +41,6 @@ Props are optional `children: Snippet` and `pageKind: PageKind` (content/detail,
 
 Adjacent standard-size, nontransparent surfaces share corners even if their colors differ. Transparent or full-size surfaces separate groups. Outer corners appear from viewport XL (1600px), using `--ps-radius`; detail groups return to square corners at 3XL (2300px); ungrouped Section surfaces default to square corners. Group membership concerns registered sections, not arbitrary divs inserted between them.
 
-Rules are emitted after registration during SSR, and nested groups have isolated scopes. Client updates and keyed DOM moves are reconciled by the registry/MutationObserver. The core `SectionSurfaceRegistry` exposes equivalent ordering and corner data for another renderer; see [Core API](Core-API.md).
+Rules are emitted after registration during SSR, and nested groups have isolated scopes. Client updates and keyed DOM moves are reconciled by the registry/MutationObserver. The core `SectionSurfaceRegistry` exposes equivalent ordering and corner data for another renderer; see [Core API](Core-API).
 
-Related: [Section and ContentGrid](Section-and-ContentGrid.md), [Themes and Styling](Themes-and-Styling.md).
+Related: [Section and ContentGrid](Section-and-ContentGrid), [Themes and Styling](Themes-and-Styling).

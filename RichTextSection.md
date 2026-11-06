@@ -42,4 +42,4 @@ Markdown uses markdown-it with html=false, linkify=true and typographer=false. P
 
 The ps-prose wrapper provides line spacing, wrapping and scrollable code/table content. Section controls width, background and padding. All content is present in SSR HTML.
 
-Related: [Panels](PanelSection.md), [Section and grids](Section-and-ContentGrid.md), [Data models](Data-Models-and-Custom-Sections.md).
+Related: [Panels](PanelSection), [Section and grids](Section-and-ContentGrid), [Data models](Data-Models-and-Custom-Sections).
