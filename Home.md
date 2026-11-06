@@ -24,4 +24,4 @@ Use it to compose a portfolio, publication, product page or company website. Con
 | Render CMS data or add a custom section | [Data Models and Custom Sections](Data-Models-and-Custom-Sections.md) |
 | Use models without Svelte | [Core API](Core-API.md) |
 
-This wiki documents the public APIs of `@page-sections/core` and `@page-sections/svelte` 0.1.0. It distinguishes implemented behavior from work owned by the host application. Development, testing and publishing instructions live in the repository's [development guide](https://github.com/LauridBergjohann/page-sections/tree/main/docs/development).
+This wiki documents the public APIs of `@page-sections/core` and `@page-sections/svelte` 0.2.0. See [Migrating to 0.2](Migrating-to-0.2.md) for the catalog/editorial split and shared geometry. Development, testing and publishing instructions live in the repository's [development guide](https://github.com/LauridBergjohann/page-sections/tree/main/docs/development).

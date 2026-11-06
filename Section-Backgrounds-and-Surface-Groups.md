@@ -37,9 +37,9 @@ console.log(contained.color, contained.diagnostic?.code); // muted, gradient-req
 
 ## SectionSurfaceGroup
 
-Its only prop is optional `children: Snippet`. ContentPage already supplies a group; use an explicit group for standalone or nested compositions. The wrapper uses `display: contents`, so it adds no box or landmark.
+Props are optional `children: Snippet` and `pageKind: PageKind` (content/detail, inherited by default). A detail context forces standard backgrounds, so gradients fall back to their end color. ContentPage already supplies a group; use an explicit group for standalone or nested compositions. The wrapper uses `display: contents`, so it adds no box or landmark.
 
-Adjacent standard-size, nontransparent surfaces share corners even if their colors differ. Transparent or full-size surfaces separate groups. Outer corners use `--ps-radius`; ungrouped Section surfaces default to square corners. Group membership concerns registered sections, not arbitrary divs inserted between them.
+Adjacent standard-size, nontransparent surfaces share corners even if their colors differ. Transparent or full-size surfaces separate groups. Outer corners appear from viewport XL (1600px), using `--ps-radius`; detail groups return to square corners at 3XL (2300px); ungrouped Section surfaces default to square corners. Group membership concerns registered sections, not arbitrary divs inserted between them.
 
 Rules are emitted after registration during SSR, and nested groups have isolated scopes. Client updates and keyed DOM moves are reconciled by the registry/MutationObserver. The core `SectionSurfaceRegistry` exposes equivalent ordering and corner data for another renderer; see [Core API](Core-API.md).
 

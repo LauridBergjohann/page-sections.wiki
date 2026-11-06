@@ -1,45 +1,46 @@
-# CardGridSection
+﻿# CardGridSection
 
-Use CardGridSection to show related content as a responsive collection. It accepts the same items as CarouselSection, making the presentation easy to change without remapping content.
+Use a catalog for compact collections and editorial cards for longer website content. Both use the same container-based ContentGrid.
 
 ```svelte
 <script lang="ts">
   import { CardGridSection, type CardItem } from '@page-sections/svelte';
-  interface Guide extends CardItem { readingMinutes: number }
-  const list: Guide[] = [
-    { id: 'seeds', title: 'Start from seed', href: '/guides/seeds', readingMinutes: 5 },
-    { id: 'soil', title: 'Get to know your soil', href: '/guides/soil', readingMinutes: 8 }
-  ];
+  const list: CardItem[] = [{ id: 'project', title: 'A first project', description: 'Room for a complete description.',
+    footer: 'Design and development', actions: [{ label: 'Explore', href: '/projects/first', variant: 'primary' }] }];
 </script>
-<CardGridSection section={{ id: 'guides', title: 'Guides', headline: 'Something to try' }} {list} cardSize="m">
-  {#snippet itemContent(item)}<small>{item.readingMinutes} minute read</small>{/snippet}
-</CardGridSection>
+<CardGridSection section={{ id: 'projects', title: 'Projects', headline: 'Selected work' }}
+  {list} cardVariant="editorial" itemSpan={{ xs: 4, s: 3, m: 4, l: 4 }} />
 ```
 
 ## Props
 
-The component is generic over `T extends CardItem`.
+Generic over `T extends CardItem`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `section` | `SectionDefinition` | Required; all shared section fields supported |
-| `list` | `T[]` | Required; empty arrays render an empty collection |
-| `cardSize` | `'s'`, `'m'`, `'l'` | m |
-| `media` | `Snippet<[T]>` | Optional; replaces each card's default image |
-| `itemContent` | `Snippet<[T]>` | Optional; appended after card description |
+| `section` | `SectionDefinition` | Required |
+| `list` | `T[]` | Required; unique itemKey ?? id per occurrence |
+| `cardSize` | s/m/l | m; uniform catalog size |
+| `cardVariant` | catalog/editorial | catalog |
+| `itemSpan` | `ContentSpan` | xs=4, s=3, m=4, l=4; editorial only |
+| `textAlign` | start/center | start |
+| `media`, `surface` | `Snippet<[T]>` | Optional replacements for card parts |
+| `itemContent` | `Snippet<[T]>` | Extra editorial copy |
+| `card` | `Snippet<[T, { cardSize: CardSize; variant: CardVariant; textAlign: 'start' \| 'center' }]>` | Optional complete card replacement |
+| `oncardready` | `(parts: CardElements<T>) => void \| (() => void)` | Attachment/cleanup hook for default Card |
 
-No general children snippet or card-click callback is supplied. Links belong in `item.href`. The data model is CardGridSectionData with `type: 'cardGrid'`, plus list and optional cardSize. Shared item fields are documented in [Card and Image](Card-and-Image.md).
+A complete card replacement owns its markup, accessibility and enhancement lifecycle. Media/surface snippets retain the default Card and its measured elements.
 
 ## Layout and styling
 
-The grid uses auto-fit columns with minimum widths of 180px (s), 250px (m) and 340px (l), capped at available width. Columns expand to fill their row. `--ps-grid-gap` supplies spacing. Cards grow with text; they are not fixed square slots.
+Catalog S/M/L spans 1/2/4 columns; L spans 3 on the S grid. All cards are square. Title/eyebrow typography, text rows, 4px/2px text insets and the centered 4:3 media fit follow layoutTokens.cards and resolveCardLayout. S hides eyebrows; M has two total text rows, L three. Titles are clamped visually while their full text remains in the link's accessible name and title attribute.
 
-An item with `size: 'l'` spans two cells at container widths of 840px and above. Other per-item sizes do not select independent minimum widths. `itemKey ?? id` keys repeated items, so supply a unique itemKey when the same content identity appears twice.
+Editorial cards have natural content height, aligned row heights and independent title/action links. Descriptions, children and footers are visible only in editorial mode. Choose image aspect ratios explicitly for consistent image heights.
 
-`--ps-card-min` is the grid minimum-width variable. For m, an ancestor can override its fallback. For s/l the collection assigns the variable locally; overriding those presets requires a targeted CSS rule on the collection, not only an ancestor variable. See the [CSS reference](CSS-Variables-and-Layout-Tokens.md).
+Per-item size and the old auto-fit minimum widths were removed in 0.2. See [migration](Migrating-to-0.2.md).
 
 ## Accessibility and SSR
 
-Cards are articles with h3 titles. Only a title with href is a link, allowing extra independent controls in itemContent. Maintain a suitable surrounding heading hierarchy. There is no JS-only activation or duplicate fallback tree. Native links and images remain available without JavaScript when the host uses SSR/prerendering.
+A catalog card with href is one native link. Do not put links/buttons into its media/surface snippets. Editorial cards use article markup, with separate title and action links. Heading levels inherit from the surrounding section. All content and links render on the server; attachment callbacks run after hydration.
 
-Related: [CarouselSection](CarouselSection.md), [Section and ContentGrid](Section-and-ContentGrid.md).
+Related: [Card and Image](Card-and-Image.md), [CarouselSection](CarouselSection.md), [Section and grids](Section-and-ContentGrid.md).

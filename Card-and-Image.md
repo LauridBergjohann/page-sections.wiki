@@ -9,7 +9,7 @@ These low-level building blocks are useful when composing a custom section. Card
   const item: CardItem = { id: 'guide', title: 'A first garden', href: '/guide', description: 'Start small.' };
 </script>
 <div class="ps-shell">
-  <Card {item}>
+  <Card {item} variant="editorial">
     {#snippet media(card)}
       <Image image={{ src: '/images/garden.jpg', alt: `Cover for ${card.title}`, aspect: '4/3', width: 1200, height: 900 }} />
     {/snippet}
@@ -20,23 +20,26 @@ These low-level building blocks are useful when composing a custom section. Card
 
 ## Card props
 
-Generic `T extends CardItem`; required `item: T`, optional `media: Snippet<[T]>`, optional `children: Snippet<[T]>`. A media snippet replaces the default image. Children append after the description. No class/style/attribute forwarding or event-handler prop is provided.
+Generic `T extends CardItem`; required item. Optional cardSize (m), variant (catalog), textAlign (start/center), headingLevel (inherited, standalone h2), media(item), surface(item), children(item) and onready(parts). Children are editorial-only. Card forwards HTMLElement attributes, including class and event callbacks; card identity/accessibility attributes remain component-owned.
 
 ### Complete CardItem model
 
 | Field | Type | Default / behavior |
 | --- | --- | --- |
 | `id` | `string`, required | Content identity |
-| `title` | `string`, required | h3; title link when href is present |
+| `title` | `string`, required | Inherited heading; full-card link for catalog, title link for editorial |
 | `itemKey` | `string` | Optional occurrence key; collection keys use itemKey then id |
-| `href` | `string` | Optional native title link, passed through safeHref |
+| `href` | `string` | Optional native link, passed through safeHref |
 | `eyebrow` | `string` | Optional text before title |
 | `description` | `string` | Optional description paragraph |
 | `subtitle` | `string` | Fallback when description is nullish; an empty description suppresses it |
 | `image` | `ImageData` | Optional default media |
-| `size` | `CardSize` (`s`, `m`, `l`) | Only l has special per-item behavior in CardGridSection; Card itself does not size from this field |
+| `footer` | `InlineText` | Editorial footer |
+| `actions` | `ContentAction[]` | Independent editorial actions |
 
-Card fills its parent height, has a border and rounded surface, and grows with content. It does not turn the whole article into a link. Typography is component CSS, not `layoutTokens.cards` typography.
+Catalog is square and uses canonical typography/text zones. It does not render descriptions, children, footers or actions; use editorial for those. Editorial grows with content and fills its grid row. The catalog media slot centers a contained 4:3 image; ImageData.objectFit does not override this slot contract.
+
+`onready?: (parts: CardElements<T>) => void | (() => void)` supplies item, root, surface, media, copy and title elements after mount. Its returned cleanup runs when the item/callback changes or the card unmounts. Keyed moves preserve the same occurrence. `data-card-id` contains itemKey ?? id; data-ps-card-part names each measured part. Custom catalog snippets must not introduce interactive descendants inside a linked card. These hooks support external enhancements without a rendering-engine dependency.
 
 ## Image props and complete ImageData model
 

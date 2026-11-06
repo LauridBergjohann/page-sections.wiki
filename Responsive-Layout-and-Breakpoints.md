@@ -14,9 +14,9 @@ Page Sections distinguishes **viewport width** from **content-container width**.
 | 1809–2299 | 2xl | Available width, capped at 1536px |
 | >=2300 | 3xl | Same ordinary content cap |
 
-These names classify widths; there is no automatic alternate 3xl page composition. The 1536px CSS cap is `--ps-content-max`; overriding it does not change core's numeric cap. The public ResponsiveLayoutInput interface describes width/height/insets but no exported function currently resolves that whole object.
+The 1536px cap is canonical. `resolvePageLayout(ResponsiveLayoutInput)` resolves content/menu positions, including optional scrollbar and safe-area reservations. The native navigation uses the available containing-block width; mount it at the viewport level.
 
-Other implemented thresholds: Navigation moves satellites beside the menu at a 1600px **viewport**; ContentPage sidebar uses 1000px. Image/video text pairs split at a 600px **container**; large grid cards span two cells at 840px container width.
+Navigation shows its item disclosure below 1200px and satellites at 1600px. ContentPage uses its sidebar from 1200px. Image/video pairs split at a 600px container; artwork heroes at 840px.
 
 ## Content grids
 
@@ -29,7 +29,7 @@ Other implemented thresholds: Navigation moves satellites beside the menu at a 1
 
 Section creates a named `ps-content` container, and its inner wrapper supplies one outer gutter on each side. ContentGrid adds only gaps between columns. A container exactly 840px wide selects m before its 32px total horizontal padding is subtracted.
 
-For container width c, column count n and gap g, column width is `max(0, (c - (n + 1) * g) / n)`. A span of s columns occupies `s * columnWidth + (s - 1) * g`, capped by container width. Numeric core resolution caps c at 1536px and normalizes negative/nonfinite input to zero. CSS can exceed the numeric cap if customized or used full-width.
+For container width c, column count n and gap g, column width is `max(0, (c - (n + 1) * g) / n)`. A span of s columns occupies `s * columnWidth + (s - 1) * g`, capped by container width. Numeric core resolution caps c at 1536px and normalizes negative/nonfinite input to zero. The section content wrapper also caps at 1536px; full layout can extend its outer surface.
 
 ## Explicit responsive blocks
 
@@ -47,8 +47,12 @@ For container width c, column count n and gap g, column width is `max(0, (c - (n
 
 Below 600px the blocks stack as full rows. On s they split evenly; on m and l the first is wider. Omitted spans fill a row; responsive values inherit mobile-first. Oversized values clamp; nonpositive, noninteger and nonfinite values fill a row. ContentBlock also emits client warnings for invalid/clamped values. Visual order follows source order; no dense placement is applied.
 
-## Cards are a separate layout
+## Catalog and editorial cards
 
-CardGridSection uses auto-fit minima 180/250/340px for s/m/l, while CarouselSection uses slide bases capped at 220/300/400px and 85% of the track. Their card heights follow content. They do not consume `layoutTokens.cards` or `resolveCardLayout` to set their layout.
+Catalog cards use the same square slots in CardGridSection and CarouselSection: S spans 1 column, M spans 2, L spans 4 (3 on the S grid). Titles, eyebrows, clamping, text insets and the centered 4:3 media slot follow layoutTokens.cards and resolveCardLayout.
 
-`resolveCardLayout` is a separate core utility returning square slots, text heights and a fitted 4:3 media rectangle. See [Core API](Core-API.md) for its algorithm and [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens.md) for every token group.
+Editorial cards use cardVariant="editorial", responsive itemSpan and natural text height. They support descriptions, footers and independent action links.
+
+Nested text and panels omit redundant outer gutters. A nested grid or catalog establishes a new grid and owns one gutter pair; nested declarative grids should use `<Section inset>`. Breakpoint selection always uses that section container before padding.
+
+See [Core API](Core-API.md) and [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens.md).

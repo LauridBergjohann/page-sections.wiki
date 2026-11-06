@@ -31,12 +31,14 @@ Section accepts all [SectionDefinition fields](Section-and-ContentGrid.md), with
 | `image` | `ImageData` | Optional; loaded eagerly |
 | `size` | `'s'`, `'m'`, `'l'` | m; minimum height 18rem, 28rem, 36rem respectively |
 | `textBackground` | `boolean` | true unless explicitly false |
-| `actions` | `{ label: string; href: string }[]` | Optional native links |
+| `actions` | `ContentAction[]` | Optional native primary/secondary/text links |
+| `composition` | overlay/artwork | overlay; artwork separates text and contained media |
+| `imageSide` | left/right | right for artwork; ignored for overlay |
 | `headline` | `string` | Falls back to title |
 | `eyebrow`, `introduction` | `string` | Rendered in the hero copy |
-| `headingLevel` | `1`, `2` or `3` | Defaults to h2; use h1 when the hero owns the page heading |
+| `headingLevel` | `HeadingLevel` (1-6) | Inherits the surrounding level; standalone h2; page.hero supplies h1 |
 
-The outer Section receives headline/eyebrow/introduction cleared to avoid rendering them twice. It retains the section title as its accessible label. The data-driven discriminator is `type: 'hero'`.
+The outer Section suppresses its duplicate header and references the hero heading for its accessible label. The data-driven discriminator is `type: 'hero'`.
 
 ## Styling, responsive behavior and accessibility
 
@@ -45,3 +47,5 @@ Copy uses responsive padding/margins and a maximum width of 44rem. The heading s
 Provide appropriate image alt text, or `alt: ''` for decorative imagery. Actions remain native links in SSR HTML. The heading ID is `${section.id}-title`. There is no slideshow, autoplay or special client initialization.
 
 Related: [Card and Image](Card-and-Image.md), [ContentPage and PageShell](ContentPage-and-PageShell.md).
+
+Artwork composition stacks text and media below an 840px container, then uses two columns. The image is contained rather than used as a background. Use page.hero to produce the single page-level h1 without a custom header snippet.

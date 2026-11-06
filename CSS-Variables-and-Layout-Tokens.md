@@ -10,37 +10,24 @@ CSS variables customize presentation; `layoutTokens` supplies canonical numeric 
 | `--ps-ink` | #172330 | Main text |
 | `--ps-body` | #465564 | Supporting text |
 | `--ps-accent` | #125cb0 | Links, focus and accents |
+| `--ps-on-accent` | #fff | Text on primary actions; dark default #151d27 |
 | `--ps-section-standard` | #fff | Standard surface |
 | `--ps-section-muted` | #e8edf3 | Muted surface |
 | `--ps-radius` | 18px | Surface/media/control rounding |
 | `--ps-font-family` | system-ui, sans-serif | Shared typography |
-| `--ps-content-max` | 1536px | Content/menu maximum width |
+| `--ps-content-max` | 1536px | Canonical metadata; not a theme override |
 | `--ps-narrow-max` | 780px | Narrow sections |
 | `--ps-border` | color-mix(in srgb, var(--ps-ink) 18%, transparent) | Borders |
 | `--ps-scroll-offset` | 1rem fallback | Section anchor scroll margin |
 | `--ps-section-width` | 100% fallback | Section width, also assigned by section.style.width |
-| `--ps-card-min` | 250px fallback | Card-grid minimum; s assigns 180px, l assigns 340px |
-| `--ps-carousel-card-width` | 300px fallback | Slide width cap; s assigns 220px, l assigns 400px |
 
 Dark mode (`[data-ps-theme='dark']`) assigns background #151d27, ink #f2f5fa, body #bdcbdc, accent #91baff, standard #202d3b and muted #28384a. Other variables retain their values. The border is defined on :root; do not assume it is recomputed from every descendant ink override. Set border explicitly when adapting a palette if needed.
 
-S/l card sizing variables are assigned on the collection itself. An ancestor override works with the m fallback; for s/l, target the collection with a more specific host rule. These internal collection selectors are not separate component props.
+Legacy card minimum-width and carousel-width variables were removed in 0.2. Catalog geometry is generated from the same tokens as core.
 
 ## Generated grid variables
 
-The `.ps-grid-scope` class resolves the active size. For each size `xs`, `s`, `m`, `l`, the override inputs are:
-
-| Input pattern | Resolved variable | Units |
-| --- | --- | --- |
-| `--ps-{size}-columns` | `--ps-grid-columns` | Unitless integer |
-| `--ps-{size}-gap` | `--ps-grid-gap` | Length |
-| `--ps-{size}-headline-size` | `--ps-grid-headline-size` | Length |
-| `--ps-{size}-headline-line-height` | `--ps-grid-headline-line-height` | Length |
-| `--ps-{size}-body-size` | `--ps-grid-body-size` | Length |
-| `--ps-{size}-body-line-height` | `--ps-grid-body-line-height` | Length |
-| `--ps-{size}-headline-gap` | `--ps-grid-headline-gap` | Length |
-
-Example: `--ps-m-gap: 20px`. Default values for every size:
+The ps-grid-scope class resolves the active container size. These generated values are read-only layout contracts, not theme inputs: --ps-grid-columns, --ps-grid-gap, --ps-grid-headline-size, --ps-grid-headline-line-height, --ps-grid-body-size, --ps-grid-body-line-height, --ps-grid-headline-gap. Legacy --ps-{size}-* inputs were removed. Defaults:
 
 | Grid | minWidth | columns | gap | headlineSize | headlineLineHeight | bodySize | bodyLineHeight | headlineGap |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -49,7 +36,7 @@ Example: `--ps-m-gap: 20px`. Default values for every size:
 | m | 840 | 8 | 16 | 20 | 32 | 14 | 20 | 12 |
 | l | 1200 | 12 | 24 | 24 | 40 | 16 | 24 | 16 |
 
-All dimensional values in the JSON table are CSS pixels. Column overrides exist in CSS but ContentBlock still clamps against the canonical column counts. Changing counts alone can misalign spans; treat that as a coordinated layout change, not an ordinary theme override.
+All dimensional values are CSS pixels. Change canonical layoutTokens plus the generator and parity tests when revising geometry; overriding columns/gaps only in a host stylesheet breaks the shared contract.
 
 ## Internal resolved variables
 
@@ -67,9 +54,9 @@ SectionSurfaceGroup writes `--ps-section-top-radius` and `--ps-section-bottom-ra
 | `layoutMinWidths` | xs=0, s=600, m=840, l=1200, xl=1600, 2xl=1809, 3xl=2300; viewport classification and selected CSS rules |
 | `grid` | Four rows in the complete table above; numeric grid and generated CSS |
 | `xlContentInset` | 136; each side's generated inset between xl and 2xl |
-| `cardTextInset` | inline=4, block=2; block is used by resolveCardLayout, inline is metadata |
-| `menu` | height=66, wideHeight=64, wideTop=16, scrollThreshold=112; reference header dimensions; scrollThreshold is not consumed by Navigation |
-| `satellite` | width=80, height=40, inset=28, top=28; reference minimum dimensions and positions |
+| `cardTextInset` | inline=4, block=2; used by core and catalog CSS |
+| `menu` | height=66, wideHeight=64, wideTop=16, scrollThreshold=112; generated header dimensions and delayed scrolling |
+| `satellite` | width=80, height=40, inset=28, top=28; generated dimensions and positions |
 
 `cards` contains:
 
@@ -79,7 +66,7 @@ SectionSurfaceGroup writes `--ps-section-top-radius` and `--ps-section-bottom-ra
 | m | 2 | 12 | 500 | 10 | 400 | 20 | 2 | Absent |
 | l | 4 | 18 | 500 | 14 | 400 | 24 | 3 | 3 |
 
-These feed resolveCardLayout, not the flexible Svelte Card styles. `breadcrumb` contains:
+These feed resolveCardLayout and Svelte catalog cards; editorial cards use content typography. `breadcrumb` contains:
 
 | Viewport size | fontSize | height |
 | --- | --- | --- |
@@ -91,7 +78,7 @@ These feed resolveCardLayout, not the flexible Svelte Card styles. `breadcrumb` 
 | 2xl | 14 | 40 |
 | 3xl | 14 | 40 |
 
-Breadcrumb tokens are exported metadata. The actual Breadcrumbs component uses 0.875rem text and natural wrapping height. Navigation CSS follows the reference header dimensions and satellite positions, with minimum sizes that can grow to fit content. These are not reactive numeric-token overrides. Refer to component pages for their actual behavior.
+Breadcrumbs consumes these generated viewport sizes and minimum heights, allowing wrapping to grow beyond the minimum. Navigation consumes the generated menu and satellite geometry.
 
 ```ts
 import { layoutTokens } from '@page-sections/core';
@@ -99,3 +86,22 @@ console.log(layoutTokens.grid.m.columns, layoutTokens.grid.m.gap); // 8, 16
 ```
 
 Related: [Themes and Styling](Themes-and-Styling.md), [Responsive Layout and Breakpoints](Responsive-Layout-and-Breakpoints.md), [Core API](Core-API.md).
+
+## Generated component variables
+
+These variables are implementation outputs. Configure component props or canonical tokens instead of assigning them in a host theme.
+
+| Variables | Meaning |
+| --- | --- |
+| --ps-menu-height, --ps-menu-top, --ps-nav-height | 66/0/66 below XL; 64/16/80 from XL |
+| --ps-sticky-range | 112px delayed-scroll interval |
+| --ps-satellite-width, --ps-satellite-height, --ps-satellite-inset, --ps-satellite-top | 80px, 40px, 28px, 28px |
+| --ps-breadcrumb-font-size, --ps-breadcrumb-height | Viewport values in the table above |
+| --ps-card-large-span | 3 in the S grid, otherwise 4 |
+| --ps-card-span | Current catalog span |
+| --ps-card-title-size, --ps-card-title-weight | Catalog title typography |
+| --ps-card-eyebrow-size, --ps-card-eyebrow-weight | Catalog eyebrow typography |
+| --ps-card-line-height, --ps-card-text-rows | Catalog line height and total row budget |
+| --ps-card-eyebrow-rows | 0 or 1 according to content and size |
+| --ps-card-text-inset-inline, --ps-card-text-inset-block | 4px and 2px |
+| --ps-spacing-factor | none/tight/normal/loose/spacious = 0/0.5/1/2/4 |

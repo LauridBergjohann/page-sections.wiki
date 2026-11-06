@@ -17,7 +17,9 @@ All runtime functions, constants, classes and types below are exported from `@pa
 | `LayoutInsets` | top, right, bottom, left: number |
 | `ResponsiveLayoutInput` | Required width/height: number; optional scrollbarWidth: number, safeArea: Partial<LayoutInsets> |
 
-ResponsiveLayoutInput is exported for integrations, but there is no public `resolveResponsiveLayout` function. Current resolver functions accept widths directly.
+`resolvePageLayout(input: ResponsiveLayoutInput)` returns `{ layout, content: { x, width }, menu: { x, y, width, height } }`. It accounts for a reserved scrollbar and safe-area insets while classifying the original viewport width. The host owns those measurements; native Navigation assumes a full-width containing block.
+
+`resolveMenuOffset(scrollY: number, fixed = false)` returns zero until 112px, then `112 - scrollY`; fixed mode always returns zero.
 
 ## Layout functions
 
@@ -29,7 +31,7 @@ ResponsiveLayoutInput is exported for integrations, but there is no public `reso
 | `contentSpanWidth(width: number, span: number): number` | Pixel width for a numeric span including internal gaps, excluding outer gutters |
 | `resolveCardLayout(containerWidth: number, cardSize: LayoutCardSize = 'm')` | Card token fields plus span, width, height, textHeight, media: LayoutRect |
 
-For resolveCardLayout, s/m/l request 1/2/4 columns, except l uses 3 on the s grid. Width comes from contentSpanWidth; height equals width. Text height is `min(width, max(width / 4, rows * lineHeight + 2 * cardTextInset.block))`. The remaining area fits a centered 4:3 media rectangle. This utility does not control the Svelte collection components, whose cards grow with text.
+For resolveCardLayout, s/m/l request 1/2/4 columns, except l uses 3 on the s grid. Width comes from contentSpanWidth; height equals width. Text height is `min(width, max(width / 4, rows * lineHeight + 2 * cardTextInset.block))`. The remaining area fits a centered 4:3 media rectangle. Svelte catalog cards use the same generated tokens and geometry. Editorial cards intentionally grow with text.
 
 ```ts
 import { resolveContentGrid, contentSpanWidth, resolveCardLayout } from '@page-sections/core';
@@ -62,7 +64,7 @@ handle.unregister();
 
 ## Background normalization
 
-`normalizeSectionBackground(background: SectionBackground | undefined, context: SectionBackgroundContext = {}): ResolvedSectionBackground` returns effective background values. `context.pageKind?: 'content' | 'detail'`; detail forces standard size. Ordinary Svelte Section calls the normalizer without a pageKind.
+`normalizeSectionBackground(background: SectionBackground | undefined, context: SectionBackgroundContext = {}): ResolvedSectionBackground` returns effective background values. `context.pageKind?: 'content' | 'detail'`; detail forces standard size. Svelte Section inherits pageKind from SectionSurfaceGroup and forwards it to the normalizer. Its optional onDiagnostic callback receives deduplicated diagnostics.
 
 `ResolvedSectionBackground` has color: SectionBackgroundColor, size: standard/full, gradient: boolean, cssBackground: string and optional diagnostic: SectionBackgroundDiagnostic.
 
@@ -113,3 +115,16 @@ Every public content type is covered here or on its linked component page:
 | `PageTheme` | [Themes and Styling](Themes-and-Styling.md) |
 
 There is no runtime JSON schema/validator export. Applications validate externally supplied content. See [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens.md) for all token values.
+
+## Structured content types (0.2)
+
+- `HeadingLevel`: 1 through 6; inherited by nested sections and cards.
+- `PageKind`: content or detail; controls background normalization and large detail-pane corners.
+- `CardVariant`: catalog or editorial.
+- `InlineText`: string or InlineRun array. `InlineRun`: text/strong/emphasis/code with text, link with text/href, or break.
+- `ContentAction`: label, href, optional variant (primary, secondary, text).
+- `RichTextContentData`: either body with optional format, or blocks; the two sources are mutually exclusive.
+- `RichTextBlock`: paragraph (text, optional variant default/lead/muted), address (name, lines), list (items, optional ordered), panel (optional title/tone/actions, blocks). Panels can nest.
+- `PanelSectionData`: shared SectionDefinition, type panel, required blocks, optional tone and actions.
+
+See [structured text](RichTextSection.md), [panels](PanelSection.md) and [migration](Migrating-to-0.2.md).

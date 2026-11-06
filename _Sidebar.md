@@ -6,6 +6,7 @@
 - [Installation](Installation.md)
 - [Quick Start](Quick-Start.md)
 - [Pages and Sections](Pages-and-Sections.md)
+- [Migrating to 0.2](Migrating-to-0.2.md)
 
 **Components**
 
@@ -14,6 +15,7 @@
 - [Backgrounds and Surface Groups](Section-Backgrounds-and-Surface-Groups.md)
 - [HeroSection](HeroSection.md)
 - [RichTextSection](RichTextSection.md)
+- [Panels](PanelSection.md)
 - [ImageSection](ImageSection.md)
 - [VideoSection](VideoSection.md)
 - [CardGridSection](CardGridSection.md)

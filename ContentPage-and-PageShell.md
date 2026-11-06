@@ -42,11 +42,14 @@ ContentPageData fields:
 | `pageTitle` | `string` | Browser title; defaults to title |
 | `eyebrow` | `string` | Optional text above h1 |
 | `intro` | `string` | Optional introduction below h1 |
-| `breadcrumbs` | `Breadcrumb[]` | Rendered when nonempty; see breadcrumb reference |
+| `breadcrumbs` | `Breadcrumb[]` | Rendered by the default title header |
+| `hero` | `HeroSectionData` | Replaces the default header with a hero h1; a header snippet takes priority |
+| `bodyLayout` | wide/narrow | wide; narrow caps all sections together at narrowMax |
+| `bodySpacing` | SectionDefinition spacing | none; vertical space around the section body |
 
 ### Custom page headers and host metadata
 
-ContentPage keeps its default title area unless `showHeader={false}` is set or a `header` snippet replaces it. The snippet receives `(page, titleId)`; assign `titleId` to its heading to label main. `showHeader={false}` also suppresses a supplied header snippet. Use `manageDocumentTitle={false}` when the host route manages its document title. Standard HTML attributes such as `id`, `lang`, `aria-label` and `aria-labelledby` are forwarded to main; styling remains controlled through `theme` and `class`.
+ContentPage keeps its default title area unless `showHeader={false}` is set, page.hero is supplied, or a `header` snippet replaces it. The snippet receives `(page, titleId)`; assign `titleId` to its heading to label main. `showHeader={false}` also suppresses a supplied header snippet. Use `manageDocumentTitle={false}` when the host route manages its document title. Standard HTML attributes such as `id`, `lang`, `aria-label` and `aria-labelledby` are forwarded to main; styling remains controlled through `theme` and `class`.
 
 ```svelte
 <script>
@@ -75,7 +78,7 @@ An explicit mode also informs descendant Image components when choosing `srcDark
 
 ## Layout and accessibility
 
-ContentPage caps content width and creates the grid container. A sidebar uses a 14rem column at viewport widths of 1000px or more; below that it sits above the sections. The standalone SectionNavigation sidebar variant remains a vertical list.
+ContentPage caps content width and creates the grid container. A sidebar uses a 14rem column at viewport widths of 1200px or more; below that it sits above the sections. The standalone SectionNavigation sidebar variant remains a vertical list.
 
 The page renders a labelled main landmark, h1 and document title. Section navigation is produced after children register during SSR, then positioned above/beside them with CSS. DOM reading and keyboard order still place it after the content. Supply any skip links before the page; there is no active-section observer or automatic focus management.
 

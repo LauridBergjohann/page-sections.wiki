@@ -33,17 +33,17 @@ Section gives ordinary content a semantic region, anchor, spacing and optional b
 | `headline` | `string` | No visible heading unless supplied |
 | `eyebrow` | `string` | Optional text before heading |
 | `introduction` | `string` | Optional introductory paragraph |
-| `headingLevel` | `1`, `2` or `3` | 2 |
+| `headingLevel` | `HeadingLevel` (1-6) | Inherited; standalone 2 |
 | `background` | `SectionBackground` | Transparent, standard width |
 | `layout` | `'full'`, `'wide'`, `'narrow'`, `'inherit'` | inherit |
-| `spacing` | `'none'`, `'tight'`, `'normal'`, `'loose'`, `'spacious'` | normal |
+| `spacing` | `'none'`, `'tight'`, `'normal'`, `'loose'`, `'spacious'` | normal; nested sections default to none |
 | `divider` | `'none'`, `'top'`, `'bottom'`, `'both'` | none |
-| `variant` | `'default'`, `'content'`, `'feature'` | Unset; data attribute only, no built-in variant styling |
+| `variant` | `'default'`, `'content'`, `'feature'` | Default grid headings, content headings or larger feature headings |
 | `style` | `{ width?: string; color?: string }` | Optional CSS width/color overrides |
 
-`layout: 'narrow'` caps at `--ps-narrow-max` (780px); wide caps at `--ps-content-max` (1536px). Inherit fills the parent. Full uses `100vw` and centered negative margins; use it in a centered page, not an off-center sidebar. `style.width` normally caps at 100%; full layout supplies its own width.
+`layout: 'narrow'` caps at `--ps-narrow-max` (780px); wide caps at the canonical 1536px. Inherit fills the parent. Full uses `100vw` and centered negative margins, while the inner content retains the 1536px cap; use it in a centered page, not an off-center sidebar. `style.width` normally caps at 100%; full layout supplies its own outer width.
 
-Vertical padding is 0, 0.5, 1, 2 or 4 times the active grid gap for none/tight/normal/loose/spacious. Horizontal gutters remain one grid gap even with spacing none. Dividers are 1px borders using `--ps-border`. `variant` is a host styling hook, not a preset layout.
+Vertical padding is 0, 0.5, 1, 2 or 4 times the active grid gap for none/tight/normal/loose/spacious. Inset sections retain one horizontal gutter pair even with spacing none. Dividers are 1px borders using `--ps-border`. Variants select default grid headings, content headings or larger feature headings.
 
 ## ContentGrid and ContentBlock props
 
@@ -56,6 +56,12 @@ ContentSpan is `number` or `Partial<Record<ContentGridSize, number>>`, where Con
 
 Section establishes a named container **before** its inner padding. ContentGrid adds no second outer padding. Standalone grids need a `.ps-content-container` ancestor to respond to container width; without one, base XS rules apply. Grid rows use normal flow, not dense backfilling, so DOM and keyboard order stay intact.
 
-Section renders h2/h3 when headline is set; otherwise the region uses title as its accessible label. Standalone sections work without a registry, while sections in ContentPage register and update automatically. Neither grid component introduces a heading or landmark. CSS layout works in the first SSR response.
+Section renders the inherited heading level (standalone h2, up to h6) when headline is set; otherwise the region uses title as its accessible label. Standalone sections work without a registry, while sections in ContentPage register and update automatically. Neither grid component introduces a heading or landmark. CSS layout works in the first SSR response.
 
 Related: [Responsive Layout and Breakpoints](Responsive-Layout-and-Breakpoints.md), [Section Backgrounds and Surface Groups](Section-Backgrounds-and-Surface-Groups.md).
+
+## Nested sections and diagnostics
+
+`renderHeader` defaults to true; disable it only when a specialized renderer supplies the matching headline ID itself. `inset` defaults to true for top-level sections and false for nested text/panels. Grid renderers set inset=true to establish their own single gutter pair. Nested spacing defaults to none; top-level spacing defaults to normal. Spacing factors none/tight/normal/loose/spacious are 0/0.5/1/2/4 times the active grid gap.
+
+`onDiagnostic?: (diagnostic: SectionBackgroundDiagnostic) => void` receives normalization diagnostics after hydration, once per requested color/size/context combination. It can update host state. Page kind is inherited from SectionSurfaceGroup; normalization itself also applies during SSR.

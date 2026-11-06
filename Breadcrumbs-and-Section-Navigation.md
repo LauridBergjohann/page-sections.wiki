@@ -38,7 +38,7 @@ SectionNavigationItem is `{ id: string; title: string }`. Links use `#id`; provi
 
 ## Automatic section navigation
 
-ContentPage's `sectionNavigation` prop builds items from descendant Section registrations. True means horizontal; `'sidebar'` adds a page-level 14rem sidebar at 1000px viewport width and above. Narrower pages place it above the content. Its `navigationLabel` sets the landmark label.
+ContentPage's `sectionNavigation` prop builds items from descendant Section registrations. True means horizontal; `'sidebar'` adds a page-level 14rem sidebar at 1200px viewport width and above. Narrower pages place it above the content. Its `navigationLabel` sets the landmark label.
 
 Registration happens during server rendering, before the navigation is evaluated. To accomplish this, the navigation follows sections in DOM order even when CSS positions it above them. Keyboard and assistive-technology order follows the DOM. The links are native and work without JavaScript; dynamic metadata and keyed reordering update after hydration. Supply skip links separately if needed.
 

@@ -1,46 +1,32 @@
-# CarouselSection
+﻿# CarouselSection
 
-Use CarouselSection for a horizontally browsable collection. Its baseline is a native scrolling region, with CSS scroll snap rather than a JavaScript carousel engine.
+A native horizontal collection using the same card sizes as CardGridSection. It is progressively enhanced with previous/next buttons and selection callbacks; it does not implement Spatial Elements' virtual scrolling, camera or 3D selection mechanics.
 
 ```svelte
-<script>
-  import { CarouselSection } from '@page-sections/svelte';
+<script lang="ts">
+  import { CarouselSection, type CardItem } from '@page-sections/svelte';
+  const list: CardItem[] = [
+    { id: 'one', title: 'First', href: '/one' },
+    { id: 'two', title: 'Second', href: '/two' }
+  ];
 </script>
-<CarouselSection section={{ id: 'seasons', title: 'Seasonal guides', headline: 'Explore the year' }}
-  list={[
-    { id: 'spring', title: 'Spring planting', href: '/spring' },
-    { id: 'summer', title: 'Summer care', href: '/summer' },
-    { id: 'autumn', title: 'Autumn harvest', href: '/autumn' }
-  ]} cardSize="m" previousLabel="Previous guides" nextLabel="More guides" />
+<CarouselSection section={{ id: 'browse', title: 'Browse', headline: 'Explore the collection' }} {list} cardSize="m" />
 ```
 
 ## Props
 
-The component is generic over `T extends CardItem`.
+Generic over T extends CardItem. Required section: SectionDefinition and list: T[]. Optional cardSize (m), cardVariant (catalog), textAlign (start), controls (true), previousLabel (Previous cards), nextLabel (Next cards), media(item), itemContent(item), oncardready(parts), initialItemKey and onselectionchange(key).
 
-| Prop | Type | Default |
-| --- | --- | --- |
-| `section` | `SectionDefinition` | Required |
-| `list` | `T[]` | Required |
-| `cardSize` | `'s'`, `'m'`, `'l'` | m |
-| `controls` | `boolean` | true |
-| `previousLabel` | `string` | Previous cards |
-| `nextLabel` | `string` | Next cards |
-| `media` | `Snippet<[T]>` | Optional replacement media |
-| `itemContent` | `Snippet<[T]>` | Optional additional card content |
-
-All common section configuration is available. The serializable CarouselSectionData model has `type: 'carousel'`, list, optional cardSize and controls; custom button labels and snippets are declarative props, not model fields. Per-item `size` does not change carousel slide widths.
+`initialItemKey` is applied once after mount, matching itemKey ?? id. onselectionchange reports the occurrence nearest the leading edge after a native scrollend; duplicate content identities require unique occurrence keys. Initial placement and callback are enhancements; SSR starts at the first item. oncardready has the same lifecycle as [Card](Card-and-Image.md).
 
 ## Layout and interaction
 
-Slide basis is the smaller of 85% of the track and 220px (s), 300px (m) or 400px (l). `--ps-carousel-card-width` controls this width; s/l assign it locally, while m uses an inherited value or its fallback. Gap follows `--ps-grid-gap`.
+Each slide takes the canonical S/M/L column span, with the same container width, outer gutters and gap as CardGridSection. Catalog cards are square with canonical text/media zones. Editorial mode grows with content. The previous arbitrary pixel width caps and ps-carousel-card-width override were removed.
 
-The track has horizontal overflow, mandatory x-axis scroll snap, start-aligned slides, a focusable region and the section title as its label. Touch and trackpad scrolling, native keyboard scrolling while the track has focus, and title links work without application JavaScript. Tab can still reach each link. There are no active-index, pagination, autoplay, loop or slide-change APIs.
+The focusable native region supports touch, wheel/trackpad and keyboard scrolling without JavaScript. CSS scroll snapping aligns cards to the leading edge. Controls appear only after mount, when enabled and the collection has more than one item. Each moves by 85% of the track; reduced motion disables smooth scrolling. RTL reverses scrolling direction and selection-edge calculations.
 
-Controls render only after mount, when enabled and more than one item exists. Each click scrolls 85% of the track width, with RTL direction respected. Reduced-motion preferences switch smooth scrolling to an immediate movement. Buttons stay present at the ends; they do not expose disabled endpoint states.
+## Accessibility and SSR
 
-## SSR and accessibility
+Supply translated region and button labels. The component is a scrollable collection, not a live slideshow; there is no autoplay or live announcement. Cards inherit their heading level and keep native links in server HTML.
 
-SSR produces the same cards and native scrolling region, without inert arrow buttons. Provide translated labels where needed. It is a scrollable content collection, not an ARIA live slideshow; there are no slide-change announcements. Keep media dimensions stable and maintain suitable heading levels for the cards' h3 titles.
-
-Related: [CardGridSection](CardGridSection.md), [Card and Image](Card-and-Image.md), [SSR and Progressive Enhancement](SSR-and-Progressive-Enhancement.md).
+Related: [CardGridSection](CardGridSection.md), [Core API](Core-API.md), [Migration](Migrating-to-0.2.md).
