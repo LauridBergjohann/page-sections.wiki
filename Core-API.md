@@ -86,7 +86,7 @@ console.log(background.cssBackground);
 - `corners` returns `{ id: number; top: boolean; bottom: boolean }[]`. Standard nontransparent neighbors join regardless of color; transparent/full surfaces break the group.
 - Updates after unregister do nothing. A changed callback runs when registration, surface values or order change.
 
-The input alias Surface is internal and is not a named package export. Use the structural Pick type above. See [Section Backgrounds and Surface Groups](https://github.com/LauridBergjohann/page-sections/wiki/Section-Backgrounds-and-Surface-Groups).
+The input alias Surface is internal and is not a named package export. Use the structural Pick type above. See [Section Backgrounds and Surface Groups](Section-Backgrounds-and-Surface-Groups.md).
 
 ## Theme and URL helpers
 
@@ -100,16 +100,16 @@ Every public content type is covered here or on its linked component page:
 
 | Types | Reference |
 | --- | --- |
-| `SectionDefinition`, `SectionNavigationItem` | [Section fields](https://github.com/LauridBergjohann/page-sections/wiki/Section-and-ContentGrid); navigation item is Pick<SectionDefinition, id/title> |
-| `SectionBackground`, `SectionBackgroundColor` | [Backgrounds](https://github.com/LauridBergjohann/page-sections/wiki/Section-Backgrounds-and-Surface-Groups) |
+| `SectionDefinition`, `SectionNavigationItem` | [Section fields](Section-and-ContentGrid.md); navigation item is Pick<SectionDefinition, id/title> |
+| `SectionBackground`, `SectionBackgroundColor` | [Backgrounds](Section-Backgrounds-and-Surface-Groups.md) |
 | `SectionBackgroundContext`, `SectionBackgroundDiagnostic`, `ResolvedSectionBackground` | Background normalization above |
-| `ContentPageData`, `PageData` | [Page props](https://github.com/LauridBergjohann/page-sections/wiki/ContentPage-and-PageShell) and [data models](https://github.com/LauridBergjohann/page-sections/wiki/Data-Models-and-Custom-Sections) |
-| `SectionTypeMap`, `SectionData`, `GridSectionData` | [Data models and extension](https://github.com/LauridBergjohann/page-sections/wiki/Data-Models-and-Custom-Sections) |
-| `HeroSectionData`, `RichTextSectionData`, `ImageSectionData`, `VideoSectionData`, `CardGridSectionData`, `CarouselSectionData` | [Built-in model table](https://github.com/LauridBergjohann/page-sections/wiki/Data-Models-and-Custom-Sections) |
-| `CardItem`, `CardSize`, `ImageData`, `ImageAspect` | [Card and Image](https://github.com/LauridBergjohann/page-sections/wiki/Card-and-Image) |
-| `VideoData` | [VideoSection](https://github.com/LauridBergjohann/page-sections/wiki/VideoSection) |
-| `MenuItem`, `ButtonGroupItem` | [Navigation and Satellites](https://github.com/LauridBergjohann/page-sections/wiki/Navigation-and-Satellites) |
-| `Breadcrumb` | [Breadcrumbs](https://github.com/LauridBergjohann/page-sections/wiki/Breadcrumbs-and-Section-Navigation) |
-| `PageTheme` | [Themes and Styling](https://github.com/LauridBergjohann/page-sections/wiki/Themes-and-Styling) |
+| `ContentPageData`, `PageData` | [Page props](ContentPage-and-PageShell.md) and [data models](Data-Models-and-Custom-Sections.md) |
+| `SectionTypeMap`, `SectionData`, `GridSectionData` | [Data models and extension](Data-Models-and-Custom-Sections.md) |
+| `HeroSectionData`, `RichTextSectionData`, `ImageSectionData`, `VideoSectionData`, `CardGridSectionData`, `CarouselSectionData` | [Built-in model table](Data-Models-and-Custom-Sections.md) |
+| `CardItem`, `CardSize`, `ImageData`, `ImageAspect` | [Card and Image](Card-and-Image.md) |
+| `VideoData` | [VideoSection](VideoSection.md) |
+| `MenuItem`, `ButtonGroupItem` | [Navigation and Satellites](Navigation-and-Satellites.md) |
+| `Breadcrumb` | [Breadcrumbs](Breadcrumbs-and-Section-Navigation.md) |
+| `PageTheme` | [Themes and Styling](Themes-and-Styling.md) |
 
-There is no runtime JSON schema/validator export. Applications validate externally supplied content. See [CSS Variables and Layout Tokens](https://github.com/LauridBergjohann/page-sections/wiki/CSS-Variables-and-Layout-Tokens) for all token values.
+There is no runtime JSON schema/validator export. Applications validate externally supplied content. See [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens.md) for all token values.

@@ -98,4 +98,4 @@ import { layoutTokens } from '@page-sections/core';
 console.log(layoutTokens.grid.m.columns, layoutTokens.grid.m.gap); // 8, 16
 ```
 
-Related: [Themes and Styling](https://github.com/LauridBergjohann/page-sections/wiki/Themes-and-Styling), [Responsive Layout and Breakpoints](https://github.com/LauridBergjohann/page-sections/wiki/Responsive-Layout-and-Breakpoints), [Core API](https://github.com/LauridBergjohann/page-sections/wiki/Core-API).
+Related: [Themes and Styling](Themes-and-Styling.md), [Responsive Layout and Breakpoints](Responsive-Layout-and-Breakpoints.md), [Core API](Core-API.md).

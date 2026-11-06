@@ -43,4 +43,4 @@ Controls render only after mount, when enabled and more than one item exists. Ea
 
 SSR produces the same cards and native scrolling region, without inert arrow buttons. Provide translated labels where needed. It is a scrollable content collection, not an ARIA live slideshow; there are no slide-change announcements. Keep media dimensions stable and maintain suitable heading levels for the cards' h3 titles.
 
-Related: [CardGridSection](https://github.com/LauridBergjohann/page-sections/wiki/CardGridSection), [Card and Image](https://github.com/LauridBergjohann/page-sections/wiki/Card-and-Image), [SSR and Progressive Enhancement](https://github.com/LauridBergjohann/page-sections/wiki/SSR-and-Progressive-Enhancement).
+Related: [CardGridSection](CardGridSection.md), [Card and Image](Card-and-Image.md), [SSR and Progressive Enhancement](SSR-and-Progressive-Enhancement.md).

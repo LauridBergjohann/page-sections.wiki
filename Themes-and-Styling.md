@@ -36,7 +36,7 @@ PageShell applies these to its div; ContentPage.theme applies them to its main e
 
 ## Light and dark modes
 
-PageShell accepts `mode: 'light' | 'dark'`. Dark mode changes the six palette variables listed in the [CSS reference](https://github.com/LauridBergjohann/page-sections/wiki/CSS-Variables-and-Layout-Tokens). An explicit theme on the same element overrides that palette through inline CSS.
+PageShell accepts `mode: 'light' | 'dark'`. Dark mode changes the six palette variables listed in the [CSS reference](CSS-Variables-and-Layout-Tokens.md). An explicit theme on the same element overrides that palette through inline CSS.
 
 The host owns system-preference detection, persistence and initial server-side selection. Omitting mode does not automatically switch the palette. The stylesheet has no light-reset selector: nesting a light shell inside a dark shell inherits dark variables unless you explicitly supply a light palette. Image uses the nearest PageShell's mode context for srcDark; absent an explicit mode, its picture source uses the OS preference independently.
 
@@ -57,6 +57,6 @@ Place this class on an ancestor around the components and define the host variab
 
 Grid overrides such as `--ps-m-gap` change presentation. Core's numeric layout functions continue using canonical JSON values. Breakpoint thresholds are generated CSS constants, not runtime CSS variables. Do not change column counts without reconciling ContentBlock span limits. Cards have separate flexible sizing from core card-slot calculations.
 
-Section variant is a `data-variant` styling hook. Most high-level components do not forward arbitrary class/style props; use the documented theme and section fields or ancestor CSS. See the [Svelte API](https://github.com/LauridBergjohann/page-sections/wiki/Svelte-API) for forwarding exceptions.
+Section variant is a `data-variant` styling hook. Most high-level components do not forward arbitrary class/style props; use the documented theme and section fields or ancestor CSS. See the [Svelte API](Svelte-API.md) for forwarding exceptions.
 
-Related: [Section Backgrounds and Surface Groups](https://github.com/LauridBergjohann/page-sections/wiki/Section-Backgrounds-and-Surface-Groups), [CSS Variables and Layout Tokens](https://github.com/LauridBergjohann/page-sections/wiki/CSS-Variables-and-Layout-Tokens).
+Related: [Section Backgrounds and Surface Groups](Section-Backgrounds-and-Surface-Groups.md), [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens.md).

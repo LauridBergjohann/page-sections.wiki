@@ -12,7 +12,7 @@ Use RichTextSection for paragraphs, lists and other authored text. Choose Markdo
 
 ## Props and configuration
 
-The only component prop is required `section: Omit<RichTextSectionData, 'type'>`. It includes every [SectionDefinition field](https://github.com/LauridBergjohann/page-sections/wiki/Section-and-ContentGrid), plus:
+The only component prop is required `section: Omit<RichTextSectionData, 'type'>`. It includes every [SectionDefinition field](Section-and-ContentGrid.md), plus:
 
 | Field | Type | Default |
 | --- | --- | --- |
@@ -27,4 +27,4 @@ Markdown uses markdown-it with `html: false`, `linkify: true`, `typographer: fal
 
 The `.ps-prose` wrapper provides line spacing, overflow wrapping, scrollable code/table content and media width constraints. Section controls its width, background and padding. Markdown headings are rendered as authored; choose levels that fit the surrounding page hierarchy. Links and text are present during SSR and do not need JavaScript.
 
-Related: [Section and ContentGrid](https://github.com/LauridBergjohann/page-sections/wiki/Section-and-ContentGrid), [Data Models and Custom Sections](https://github.com/LauridBergjohann/page-sections/wiki/Data-Models-and-Custom-Sections).
+Related: [Section and ContentGrid](Section-and-ContentGrid.md), [Data Models and Custom Sections](Data-Models-and-Custom-Sections.md).

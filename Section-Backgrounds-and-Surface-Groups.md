@@ -41,6 +41,6 @@ Its only prop is optional `children: Snippet`. ContentPage already supplies a gr
 
 Adjacent standard-size, nontransparent surfaces share corners even if their colors differ. Transparent or full-size surfaces separate groups. Outer corners use `--ps-radius`; ungrouped Section surfaces default to square corners. Group membership concerns registered sections, not arbitrary divs inserted between them.
 
-Rules are emitted after registration during SSR, and nested groups have isolated scopes. Client updates and keyed DOM moves are reconciled by the registry/MutationObserver. The core `SectionSurfaceRegistry` exposes equivalent ordering and corner data for another renderer; see [Core API](https://github.com/LauridBergjohann/page-sections/wiki/Core-API).
+Rules are emitted after registration during SSR, and nested groups have isolated scopes. Client updates and keyed DOM moves are reconciled by the registry/MutationObserver. The core `SectionSurfaceRegistry` exposes equivalent ordering and corner data for another renderer; see [Core API](Core-API.md).
 
-Related: [Section and ContentGrid](https://github.com/LauridBergjohann/page-sections/wiki/Section-and-ContentGrid), [Themes and Styling](https://github.com/LauridBergjohann/page-sections/wiki/Themes-and-Styling).
+Related: [Section and ContentGrid](Section-and-ContentGrid.md), [Themes and Styling](Themes-and-Styling.md).

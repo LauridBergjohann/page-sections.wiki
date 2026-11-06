@@ -51,4 +51,4 @@ Below 600px the blocks stack as full rows. On s they split evenly; on m and l th
 
 CardGridSection uses auto-fit minima 180/250/340px for s/m/l, while CarouselSection uses slide bases capped at 220/300/400px and 85% of the track. Their card heights follow content. They do not consume `layoutTokens.cards` or `resolveCardLayout` to set their layout.
 
-`resolveCardLayout` is a separate core utility returning square slots, text heights and a fitted 4:3 media rectangle. See [Core API](https://github.com/LauridBergjohann/page-sections/wiki/Core-API) for its algorithm and [CSS Variables and Layout Tokens](https://github.com/LauridBergjohann/page-sections/wiki/CSS-Variables-and-Layout-Tokens) for every token group.
+`resolveCardLayout` is a separate core utility returning square slots, text heights and a fitted 4:3 media rectangle. See [Core API](Core-API.md) for its algorithm and [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens.md) for every token group.

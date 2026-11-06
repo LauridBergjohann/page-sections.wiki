@@ -27,7 +27,7 @@ Keep content as JSON-compatible data and render it with components supplied by y
 
 `ContentPageData` has required title and optional pageTitle, eyebrow, intro and breadcrumbs. `PageData` extends it with required `sections: SectionData[]`. ContentPage itself does not read page.sections; render Sections explicitly.
 
-`SectionData = SectionTypeMap[keyof SectionTypeMap]`. Every built-in entry extends the [shared SectionDefinition](https://github.com/LauridBergjohann/page-sections/wiki/Section-and-ContentGrid).
+`SectionData = SectionTypeMap[keyof SectionTypeMap]`. Every built-in entry extends the [shared SectionDefinition](Section-and-ContentGrid.md).
 
 | Interface / discriminator | Additional fields beyond SectionDefinition |
 | --- | --- |
@@ -97,6 +97,6 @@ The augmentation must be included in the application's TypeScript compilation. R
 
 ## Related models
 
-CardItem and ImageData are fully documented in [Card and Image](https://github.com/LauridBergjohann/page-sections/wiki/Card-and-Image); VideoData in [VideoSection](https://github.com/LauridBergjohann/page-sections/wiki/VideoSection). Navigation uses MenuItem, ButtonGroupItem, Breadcrumb and SectionNavigationItem. PageTheme describes CSS values and is not a place to store event handlers or framework components.
+CardItem and ImageData are fully documented in [Card and Image](Card-and-Image.md); VideoData in [VideoSection](VideoSection.md). Navigation uses MenuItem, ButtonGroupItem, Breadcrumb and SectionNavigationItem. PageTheme describes CSS values and is not a place to store event handlers or framework components.
 
-Related: [Core API](https://github.com/LauridBergjohann/page-sections/wiki/Core-API), [SSR and Progressive Enhancement](https://github.com/LauridBergjohann/page-sections/wiki/SSR-and-Progressive-Enhancement).
+Related: [Core API](Core-API.md), [SSR and Progressive Enhancement](SSR-and-Progressive-Enhancement.md).

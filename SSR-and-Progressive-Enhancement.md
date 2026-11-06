@@ -41,4 +41,4 @@ Inspect page source and test with JavaScript disabled. The repository's browser 
 
 ContentPage's generated navigation comes after sections in DOM order and is moved visually with CSS. Native scrolling is not a live-region slideshow. The library does not automatically choose heading levels in arbitrary Markdown/snippets, announce slide changes, or implement application-level focus restoration. Review those decisions in your actual page composition.
 
-Related: [CarouselSection](https://github.com/LauridBergjohann/page-sections/wiki/CarouselSection), [Installation](https://github.com/LauridBergjohann/page-sections/wiki/Installation), [demo development guide](https://github.com/LauridBergjohann/page-sections/blob/main/docs/development/demo.md).
+Related: [CarouselSection](CarouselSection.md), [Installation](Installation.md), [demo development guide](https://github.com/LauridBergjohann/page-sections/blob/main/docs/development/demo.md).

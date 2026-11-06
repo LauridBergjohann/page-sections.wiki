@@ -4,26 +4,26 @@ Import components from `@page-sections/svelte`. All 20 public components are lis
 
 | Export | Purpose / required props | Reference |
 | --- | --- | --- |
-| `ContentPage` | Main content; page | [Pages](https://github.com/LauridBergjohann/page-sections/wiki/ContentPage-and-PageShell) |
-| `PageShell` | Shared theme/mode; none | [Pages](https://github.com/LauridBergjohann/page-sections/wiki/ContentPage-and-PageShell) |
-| `Section` | General content region; section | [Section and grids](https://github.com/LauridBergjohann/page-sections/wiki/Section-and-ContentGrid) |
-| `ContentGrid` | Responsive block grid; none | [Section and grids](https://github.com/LauridBergjohann/page-sections/wiki/Section-and-ContentGrid) |
-| `ContentBlock` | Explicit grid span; none | [Section and grids](https://github.com/LauridBergjohann/page-sections/wiki/Section-and-ContentGrid) |
-| `SectionSurfaceGroup` | Adjacent background corners; none | [Surface groups](https://github.com/LauridBergjohann/page-sections/wiki/Section-Backgrounds-and-Surface-Groups) |
-| `HeroSection` | Prominent copy/image/actions; section | [HeroSection](https://github.com/LauridBergjohann/page-sections/wiki/HeroSection) |
-| `RichTextSection` | Markdown/plain text; section | [RichTextSection](https://github.com/LauridBergjohann/page-sections/wiki/RichTextSection) |
-| `ImageSection` | Image with optional text; section | [ImageSection](https://github.com/LauridBergjohann/page-sections/wiki/ImageSection) |
-| `VideoSection` | HTML5/YouTube with optional text; section | [VideoSection](https://github.com/LauridBergjohann/page-sections/wiki/VideoSection) |
-| `CardGridSection` | Responsive card collection; section, list | [CardGridSection](https://github.com/LauridBergjohann/page-sections/wiki/CardGridSection) |
-| `CarouselSection` | Horizontal card collection; section, list | [CarouselSection](https://github.com/LauridBergjohann/page-sections/wiki/CarouselSection) |
-| `Card` | Standalone article; item | [Card and Image](https://github.com/LauridBergjohann/page-sections/wiki/Card-and-Image) |
-| `Image` | Shared picture/img renderer; image | [Card and Image](https://github.com/LauridBergjohann/page-sections/wiki/Card-and-Image) |
-| `Navigation` | Independent menu and satellites; none | [Navigation](https://github.com/LauridBergjohann/page-sections/wiki/Navigation-and-Satellites) |
-| `MainMenu` | Recursive native menu; items | [Navigation](https://github.com/LauridBergjohann/page-sections/wiki/Navigation-and-Satellites) |
-| `ButtonGroup` | Labelled controls/links; items, label | [Navigation](https://github.com/LauridBergjohann/page-sections/wiki/Navigation-and-Satellites) |
-| `Breadcrumbs` | Site ancestry; items | [Breadcrumbs and index](https://github.com/LauridBergjohann/page-sections/wiki/Breadcrumbs-and-Section-Navigation) |
-| `SectionNavigation` | Explicit anchor list; items | [Breadcrumbs and index](https://github.com/LauridBergjohann/page-sections/wiki/Breadcrumbs-and-Section-Navigation) |
-| `Sections` | Data-driven dispatcher; sections | [Data models](https://github.com/LauridBergjohann/page-sections/wiki/Data-Models-and-Custom-Sections) |
+| `ContentPage` | Main content; page | [Pages](ContentPage-and-PageShell.md) |
+| `PageShell` | Shared theme/mode; none | [Pages](ContentPage-and-PageShell.md) |
+| `Section` | General content region; section | [Section and grids](Section-and-ContentGrid.md) |
+| `ContentGrid` | Responsive block grid; none | [Section and grids](Section-and-ContentGrid.md) |
+| `ContentBlock` | Explicit grid span; none | [Section and grids](Section-and-ContentGrid.md) |
+| `SectionSurfaceGroup` | Adjacent background corners; none | [Surface groups](Section-Backgrounds-and-Surface-Groups.md) |
+| `HeroSection` | Prominent copy/image/actions; section | [HeroSection](HeroSection.md) |
+| `RichTextSection` | Markdown/plain text; section | [RichTextSection](RichTextSection.md) |
+| `ImageSection` | Image with optional text; section | [ImageSection](ImageSection.md) |
+| `VideoSection` | HTML5/YouTube with optional text; section | [VideoSection](VideoSection.md) |
+| `CardGridSection` | Responsive card collection; section, list | [CardGridSection](CardGridSection.md) |
+| `CarouselSection` | Horizontal card collection; section, list | [CarouselSection](CarouselSection.md) |
+| `Card` | Standalone article; item | [Card and Image](Card-and-Image.md) |
+| `Image` | Shared picture/img renderer; image | [Card and Image](Card-and-Image.md) |
+| `Navigation` | Independent menu and satellites; none | [Navigation](Navigation-and-Satellites.md) |
+| `MainMenu` | Recursive native menu; items | [Navigation](Navigation-and-Satellites.md) |
+| `ButtonGroup` | Labelled controls/links; items, label | [Navigation](Navigation-and-Satellites.md) |
+| `Breadcrumbs` | Site ancestry; items | [Breadcrumbs and index](Breadcrumbs-and-Section-Navigation.md) |
+| `SectionNavigation` | Explicit anchor list; items | [Breadcrumbs and index](Breadcrumbs-and-Section-Navigation.md) |
+| `Sections` | Data-driven dispatcher; sections | [Data models](Data-Models-and-Custom-Sections.md) |
 
 ## Props and snippets
 
@@ -37,10 +37,10 @@ Most predefined components accept `section: Omit<TheirSectionData, 'type'>`. Car
 
 The root export includes `export type * from '@page-sections/core'`. It does not re-export core runtime classes/functions/constants. Component prop interfaces are not separately named exports; use Svelte's ComponentProps where applicable or the shared data interfaces.
 
-The only additional package entry point is `@page-sections/svelte/styles.css`. No internal component file, context symbol or generated CSS path is a supported deep import. See [Installation](https://github.com/LauridBergjohann/page-sections/wiki/Installation) for which components load shared CSS themselves.
+The only additional package entry point is `@page-sections/svelte/styles.css`. No internal component file, context symbol or generated CSS path is a supported deep import. See [Installation](Installation.md) for which components load shared CSS themselves.
 
 ## Rendering contract
 
 These are Svelte source components compiled by the consuming toolchain. SSR requires host support. Text, native links and responsive layouts do not require hydration; button callbacks and reactive updates do. There are no routing, fetching, CMS, image-processing or automatic SSR configuration APIs.
 
-Related: [Core API](https://github.com/LauridBergjohann/page-sections/wiki/Core-API), [SSR and Progressive Enhancement](https://github.com/LauridBergjohann/page-sections/wiki/SSR-and-Progressive-Enhancement).
+Related: [Core API](Core-API.md), [SSR and Progressive Enhancement](SSR-and-Progressive-Enhancement.md).

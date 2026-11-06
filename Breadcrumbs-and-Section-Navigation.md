@@ -42,4 +42,4 @@ ContentPage's `sectionNavigation` prop builds items from descendant Section regi
 
 Registration happens during server rendering, before the navigation is evaluated. To accomplish this, the navigation follows sections in DOM order even when CSS positions it above them. Keyboard and assistive-technology order follows the DOM. The links are native and work without JavaScript; dynamic metadata and keyed reordering update after hydration. Supply skip links separately if needed.
 
-Related: [ContentPage and PageShell](https://github.com/LauridBergjohann/page-sections/wiki/ContentPage-and-PageShell), [Navigation and Satellites](https://github.com/LauridBergjohann/page-sections/wiki/Navigation-and-Satellites), [Core API](https://github.com/LauridBergjohann/page-sections/wiki/Core-API).
+Related: [ContentPage and PageShell](ContentPage-and-PageShell.md), [Navigation and Satellites](Navigation-and-Satellites.md), [Core API](Core-API.md).

@@ -1,36 +1,36 @@
-<a href="https://github.com/LauridBergjohann/page-sections/wiki"><img src="https://raw.githubusercontent.com/wiki/LauridBergjohann/page-sections/assets/page-sections-logo.svg" alt="Page Sections" width="48" height="48" /></a>
+<a href="Home.md"><img src="assets/page-sections-logo.svg" alt="Page Sections" width="48" height="48" /></a>
 
 **Getting started**
 
-- [Home](https://github.com/LauridBergjohann/page-sections/wiki/Home)
-- [Installation](https://github.com/LauridBergjohann/page-sections/wiki/Installation)
-- [Quick Start](https://github.com/LauridBergjohann/page-sections/wiki/Quick-Start)
-- [Pages and Sections](https://github.com/LauridBergjohann/page-sections/wiki/Pages-and-Sections)
+- [Home](Home.md)
+- [Installation](Installation.md)
+- [Quick Start](Quick-Start.md)
+- [Pages and Sections](Pages-and-Sections.md)
 
 **Components**
 
-- [ContentPage and PageShell](https://github.com/LauridBergjohann/page-sections/wiki/ContentPage-and-PageShell)
-- [Section and ContentGrid](https://github.com/LauridBergjohann/page-sections/wiki/Section-and-ContentGrid)
-- [Backgrounds and Surface Groups](https://github.com/LauridBergjohann/page-sections/wiki/Section-Backgrounds-and-Surface-Groups)
-- [HeroSection](https://github.com/LauridBergjohann/page-sections/wiki/HeroSection)
-- [RichTextSection](https://github.com/LauridBergjohann/page-sections/wiki/RichTextSection)
-- [ImageSection](https://github.com/LauridBergjohann/page-sections/wiki/ImageSection)
-- [VideoSection](https://github.com/LauridBergjohann/page-sections/wiki/VideoSection)
-- [CardGridSection](https://github.com/LauridBergjohann/page-sections/wiki/CardGridSection)
-- [CarouselSection](https://github.com/LauridBergjohann/page-sections/wiki/CarouselSection)
-- [Card and Image](https://github.com/LauridBergjohann/page-sections/wiki/Card-and-Image)
-- [Navigation and Satellites](https://github.com/LauridBergjohann/page-sections/wiki/Navigation-and-Satellites)
-- [Breadcrumbs and Section Navigation](https://github.com/LauridBergjohann/page-sections/wiki/Breadcrumbs-and-Section-Navigation)
+- [ContentPage and PageShell](ContentPage-and-PageShell.md)
+- [Section and ContentGrid](Section-and-ContentGrid.md)
+- [Backgrounds and Surface Groups](Section-Backgrounds-and-Surface-Groups.md)
+- [HeroSection](HeroSection.md)
+- [RichTextSection](RichTextSection.md)
+- [ImageSection](ImageSection.md)
+- [VideoSection](VideoSection.md)
+- [CardGridSection](CardGridSection.md)
+- [CarouselSection](CarouselSection.md)
+- [Card and Image](Card-and-Image.md)
+- [Navigation and Satellites](Navigation-and-Satellites.md)
+- [Breadcrumbs and Section Navigation](Breadcrumbs-and-Section-Navigation.md)
 
 **Customization**
 
-- [Themes and Styling](https://github.com/LauridBergjohann/page-sections/wiki/Themes-and-Styling)
-- [Responsive Layout and Breakpoints](https://github.com/LauridBergjohann/page-sections/wiki/Responsive-Layout-and-Breakpoints)
-- [Data Models and Custom Sections](https://github.com/LauridBergjohann/page-sections/wiki/Data-Models-and-Custom-Sections)
-- [SSR and Progressive Enhancement](https://github.com/LauridBergjohann/page-sections/wiki/SSR-and-Progressive-Enhancement)
+- [Themes and Styling](Themes-and-Styling.md)
+- [Responsive Layout and Breakpoints](Responsive-Layout-and-Breakpoints.md)
+- [Data Models and Custom Sections](Data-Models-and-Custom-Sections.md)
+- [SSR and Progressive Enhancement](SSR-and-Progressive-Enhancement.md)
 
 **API reference**
 
-- [Core API](https://github.com/LauridBergjohann/page-sections/wiki/Core-API)
-- [Svelte API](https://github.com/LauridBergjohann/page-sections/wiki/Svelte-API)
-- [CSS Variables and Layout Tokens](https://github.com/LauridBergjohann/page-sections/wiki/CSS-Variables-and-Layout-Tokens)
+- [Core API](Core-API.md)
+- [Svelte API](Svelte-API.md)
+- [CSS Variables and Layout Tokens](CSS-Variables-and-Layout-Tokens.md)
