@@ -54,7 +54,8 @@ SectionSurfaceGroup writes `--ps-section-top-radius` and `--ps-section-bottom-ra
 | `layoutMinWidths` | xs=0, s=600, m=840, l=1200, xl=1600, 2xl=1809, 3xl=2300; viewport classification and selected CSS rules |
 | `grid` | Four rows in the complete table above; numeric grid and generated CSS |
 | `xlContentInset` | 136; each side's generated inset between xl and 2xl |
-| `cardTextInset` | inline=4, block=2; used by core and catalog CSS |
+| `cardTextInset` | inline=12, block=12; used by core and catalog CSS |
+| `cardMediaInset` | 8; contained-media inset; cover uses zero |
 | `menu` | height=66, wideHeight=64, wideTop=16, scrollThreshold=112; generated header dimensions and delayed scrolling |
 | `satellite` | width=80, height=40, inset=28, top=28; generated dimensions and positions |
 
@@ -62,8 +63,8 @@ SectionSurfaceGroup writes `--ps-section-top-radius` and `--ps-section-bottom-ra
 
 | Size | span | titleSize | titleWeight | eyebrowSize | eyebrowWeight | lineHeight | rows | gridSSpan |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| s | 1 | 9 | 500 | 0 | 400 | 18 | 1 | Absent |
-| m | 2 | 12 | 500 | 10 | 400 | 20 | 2 | Absent |
+| s | 2 | 12 | 500 | 0 | 400 | 18 | 2 | Absent |
+| m | 2 | 14 | 500 | 12 | 400 | 20 | 2 | Absent |
 | l | 4 | 18 | 500 | 14 | 400 | 24 | 3 | 3 |
 
 These feed resolveCardLayout and Svelte catalog cards; editorial cards use content typography. `breadcrumb` contains:
@@ -101,7 +102,8 @@ These variables are implementation outputs. Configure component props or canonic
 | --ps-card-span | Current catalog span |
 | --ps-card-title-size, --ps-card-title-weight | Catalog title typography |
 | --ps-card-eyebrow-size, --ps-card-eyebrow-weight | Catalog eyebrow typography |
-| --ps-card-line-height, --ps-card-text-rows | Catalog line height and total row budget |
-| --ps-card-eyebrow-rows | 0 or 1 according to content and size |
-| --ps-card-text-inset-inline, --ps-card-text-inset-block | 4px and 2px |
+| --ps-card-line-height, --ps-card-text-rows | Catalog line height and title-only row budget |
+| --ps-card-media-aspect | Selected mediaAspect; defaults to 3/2 |
+| --ps-card-media-inset | 8px contained-media inset; cover uses zero |
+| --ps-card-text-inset-inline, --ps-card-text-inset-block | 12px each |
 | --ps-spacing-factor | none/tight/normal/loose/spacious = 0/0.5/1/2/4 |

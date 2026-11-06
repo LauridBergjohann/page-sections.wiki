@@ -29,9 +29,9 @@ All runtime functions, constants, classes and types below are exported from `@pa
 | `resolveContentGrid(width: number)` | size, width, minWidth, columns, gap, headlineSize, headlineLineHeight, bodySize, bodyLineHeight, headlineGap, columnWidth; width clamps to 0–1536 |
 | `resolveContentSpan(span: ContentSpan \| undefined, grid: ContentGridSize): number` | Mobile-first inheritance, full-row default, integer validation and column-count clamp |
 | `contentSpanWidth(width: number, span: number): number` | Pixel width for a numeric span including internal gaps, excluding outer gutters |
-| `resolveCardLayout(containerWidth: number, cardSize: LayoutCardSize = 'm')` | Card token fields plus span, width, height, textHeight, media: LayoutRect |
+| `resolveCardLayout(containerWidth: number, cardSize: LayoutCardSize = 'm', options: CardLayoutOptions = {})` | Card token fields plus span, width, height, textHeight, eyebrowRows, mediaFrame and media: LayoutRect |
 
-For resolveCardLayout, s/m/l request 1/2/4 columns, except l uses 3 on the s grid. Width comes from contentSpanWidth; height equals width. Text height is `min(width, max(width / 4, rows * lineHeight + 2 * cardTextInset.block))`. The remaining area fits a centered 4:3 media rectangle. Svelte catalog cards use the same generated tokens and geometry. Editorial cards intentionally grow with text.
+For resolveCardLayout, s/m/l request 2/2/4 columns, except l uses 3 on the s grid. CardLayoutOptions accepts mediaAspect (3/2 default; also 4/3 or 1/1), mediaFit (contain default or cover), and reserveEyebrow (false default, ignored for S). Derive reserveEyebrow from the entire collection, as the Svelte collections do. Width comes from contentSpanWidth; mediaFrame.height is width divided by the selected ratio. Text height is `(rows + eyebrowRows) * lineHeight + 2 * cardTextInset.block`; total height is mediaFrame.height + textHeight. The media rectangle is inset by 8px for contain (clamped to available space), or fills mediaFrame for cover. These are default catalog measurements, not measurements of arbitrary CSS overrides or editorial copy. Observe the actual CardElements.media rectangle when attaching a renderer.
 
 ```ts
 import { resolveContentGrid, contentSpanWidth, resolveCardLayout } from '@page-sections/core';
@@ -121,6 +121,9 @@ There is no runtime JSON schema/validator export. Applications validate external
 - `HeadingLevel`: 1 through 6; inherited by nested sections and cards.
 - `PageKind`: content or detail; controls background normalization and large detail-pane corners.
 - `CardVariant`: catalog or editorial.
+- `CardMediaAspect`: 3/2, 4/3 or 1/1; applies to the media frame only.
+- `CardMediaFit`: contain or cover; independent from the frame ratio.
+- `CardLayoutOptions`: mediaAspect, mediaFit and reserveEyebrow for catalog measurements.
 - `InlineText`: string or InlineRun array. `InlineRun`: text/strong/emphasis/code with text, link with text/href, or break.
 - `ContentAction`: label, href, optional variant (primary, secondary, text).
 - `RichTextContentData`: either body with optional format, or blocks; the two sources are mutually exclusive.

@@ -36,8 +36,8 @@ Keep content as JSON-compatible data and render it with components supplied by y
 | `PanelSectionData` / `panel` | Required blocks; optional tone (standard/muted), actions |
 | `ImageSectionData` / `image` | Required image: ImageData; optional description: string, imageSide: left/right |
 | `VideoSectionData` / `video` | Required video: VideoData; optional description: string, videoSide: left/right |
-| `CardGridSectionData` / `cardGrid` | Required list: CardItem[]; optional cardSize, cardVariant, itemSpan, textAlign |
-| `CarouselSectionData` / `carousel` | Required list: CardItem[]; optional cardSize, cardVariant, textAlign, controls, initialItemKey |
+| `CardGridSectionData` / `cardGrid` | Required list: CardItem[]; optional cardSize, cardVariant, mediaAspect, mediaFit, itemSpan, textAlign |
+| `CarouselSectionData` / `carousel` | Required list: CardItem[]; optional cardSize, cardVariant, mediaAspect, mediaFit, textAlign, controls, initialItemKey |
 | `GridSectionData` / `grid` | Required blocks: { id: string; span?: ContentSpan; sections: SectionData[] }[] |
 
 Grid renders Section + ContentGrid + ContentBlocks and recursively renders each block's sections. A block id is its keyed-loop identity, not a rendered anchor. Nested sections still register in the page, so their IDs must be unique across the page. Nested text/panel sections omit extra outer padding by default. Nested grids/collections establish their own container and one gutter pair. Heading levels inherit from the enclosing section and stop at h6.

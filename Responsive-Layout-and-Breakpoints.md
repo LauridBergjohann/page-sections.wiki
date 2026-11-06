@@ -49,9 +49,9 @@ Below 600px the blocks stack as full rows. On s they split evenly; on m and l th
 
 ## Catalog and editorial cards
 
-Catalog cards use the same square slots in CardGridSection and CarouselSection: S spans 1 column, M spans 2, L spans 4 (3 on the S grid). Titles, eyebrows, clamping, text insets and the centered 4:3 media slot follow layoutTokens.cards and resolveCardLayout.
+Catalog cards use the same media-plus-text layout in CardGridSection and CarouselSection: S/M span 2 columns, L spans 4 (3 on the S grid). Media ratios are 3/2 (default), 4/3 or 1/1; titles have two lines in S/M and three in L, with an additional collection-wide eyebrow line for M/L when used. Text has 12px padding; contained media has an 8px inset. S titles are 12px. The complete card is not constrained to a square. Geometry follows layoutTokens.cards and resolveCardLayout.
 
-Editorial cards use cardVariant="editorial", responsive itemSpan and natural text height. They support descriptions, footers and independent action links.
+Editorial cards use cardVariant="editorial", responsive itemSpan and natural text height and equal grid rows. They support descriptions, footers and independent action links.
 
 Nested text and panels omit redundant outer gutters. A nested grid or catalog establishes a new grid and owns one gutter pair; nested declarative grids should use `<Section inset>`. Breakpoint selection always uses that section container before padding.
 

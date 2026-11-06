@@ -9,7 +9,7 @@ These low-level building blocks are useful when composing a custom section. Card
   const item: CardItem = { id: 'guide', title: 'A first garden', href: '/guide', description: 'Start small.' };
 </script>
 <div class="ps-shell">
-  <Card {item} variant="editorial">
+  <Card {item} variant="editorial" mediaAspect="4/3">
     {#snippet media(card)}
       <Image image={{ src: '/images/garden.jpg', alt: `Cover for ${card.title}`, aspect: '4/3', width: 1200, height: 900 }} />
     {/snippet}
@@ -20,7 +20,7 @@ These low-level building blocks are useful when composing a custom section. Card
 
 ## Card props
 
-Generic `T extends CardItem`; required item. Optional cardSize (m), variant (catalog), textAlign (start/center), headingLevel (inherited, standalone h2), media(item), surface(item), children(item) and onready(parts). Children are editorial-only. Card forwards HTMLElement attributes, including class and event callbacks; card identity/accessibility attributes remain component-owned.
+Generic `T extends CardItem`; required item. Optional cardSize (m), variant (catalog), mediaAspect (3/2; also 4/3 or 1/1), mediaFit (contain for catalog, cover for editorial), reserveEyebrow (otherwise follows the item), textAlign (start/center), headingLevel (inherited, standalone h2), media(item), surface(item), children(item) and onready(parts). Children are editorial-only. Card forwards HTMLElement attributes, including class and event callbacks; card identity/accessibility attributes remain component-owned.
 
 ### Complete CardItem model
 
@@ -37,9 +37,11 @@ Generic `T extends CardItem`; required item. Optional cardSize (m), variant (cat
 | `footer` | `InlineText` | Editorial footer |
 | `actions` | `ContentAction[]` | Independent editorial actions |
 
-Catalog is square and uses canonical typography/text zones. It does not render descriptions, children, footers or actions; use editorial for those. Editorial grows with content and fills its grid row. The catalog media slot centers a contained 4:3 image; ImageData.objectFit does not override this slot contract.
+Catalog height is the selected media frame plus an independent text area. S/M reserve two title lines; L reserves three. Eyebrows add a separate line (hidden for S); reserveEyebrow keeps an empty line when aligning cards with missing labels. Collections compute this flag from the full list. Text padding is 12px on each side. Catalog does not render descriptions, children, footers or actions; use editorial for those. Editorial grows with content and fills its grid slot.
 
-`onready?: (parts: CardElements<T>) => void | (() => void)` supplies item, root, surface, media, copy and title elements after mount. Its returned cleanup runs when the item/callback changes or the card unmounts. Keyed moves preserve the same occurrence. `data-card-id` contains itemKey ?? id; data-ps-card-part names each measured part. Custom catalog snippets must not introduce interactive descendants inside a linked card. These hooks support external enhancements without a rendering-engine dependency.
+CardMediaAspect is 3/2, 4/3 or 1/1. CardMediaFit is contain (8px media inset, whole image) or cover (no inset, cropped image). The frame ratio and image fit are independent. Card media props override ImageData.aspect/objectFit inside the slot; standalone Image behavior is unchanged. Missing catalog media keeps its frame; editorial cards without media omit it.
+
+`onready?: (parts: CardElements<T>) => void | (() => void)` supplies item, root, surface, media, copy and title elements after mount. Its returned cleanup runs when the item/callback changes or the card unmounts. Keyed moves and media-format changes preserve the same occurrence. The media element is the inner fitting rectangle; media-frame is the outer aspect-ratio box. Observe element resizing when fitting external geometry: onready is an attachment hook, not a resize notification. `data-card-id` contains itemKey ?? id; data-ps-card-part names each measured part. Custom catalog snippets must not introduce interactive descendants inside a linked card. These hooks support external enhancements without a rendering-engine dependency.
 
 ## Image props and complete ImageData model
 
